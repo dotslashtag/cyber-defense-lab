@@ -1,0 +1,101 @@
+<svg id="dataflow-root" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 590" width="1100" height="590" role="img" aria-label="Data flow. Endpoints, AD and Ubuntu, the WEB01 WAF logs (ModSecurity audit and access log), and OPNsense with Suricata all send to Wazuh. OPNsense also sends to Splunk. Wazuh sends alerts and archives to Splunk, and high-severity alerts to the n8n SOAR. n8n enriches with MISP, VirusTotal and AbuseIPDB, opens a TheHive case and asks for a signed human approval in Slack; only an approved request leads to a scoped response.">
+<style>
+  #dataflow-root text { font-family: Inter, "Segoe UI", Helvetica, Arial, sans-serif; }
+  #dataflow-root .h  { font-size: 22px; font-weight: 800; fill: #0f172a; }
+  #dataflow-root .sub{ font-size: 14px; fill: #475569; }
+  #dataflow-root .t  { font-size: 15px; font-weight: 700; fill: #0f172a; }
+  #dataflow-root .s  { font-size: 12.5px; fill: #475569; }
+  #dataflow-root .lb { font-size: 12px; font-weight: 600; fill: #334155; }
+  #dataflow-root .lg { font-size: 12.5px; fill: #475569; }
+  #dataflow-root .edge { fill: none; stroke: #94a3b8; stroke-width: 2.2; }
+  #dataflow-root .flow { fill: none; stroke: #0f766e; stroke-width: 2.2; stroke-opacity: .25; stroke-dasharray: 7 9;
+          animation: dataflow-flow 1.4s linear infinite; }
+  @keyframes dataflow-flow { to { stroke-dashoffset: -32; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    #dataflow-root .flow { animation: none; display: none; }
+    #dataflow-root .dot { display: none; }
+    #dataflow-root [class^="dataflow-g_"] { display: none !important; }
+    #dataflow-root [class^="dataflow-o_"] { display: none !important; }
+  }
+</style>
+<defs><marker id="dataflow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+  orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker></defs>
+<rect x="0" y="0" width="1100" height="590" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
+<text class="h" x="32" y="46">Data flow: from a log line to an approved response</text>
+<text class="sub" x="32" y="71">Every source reports to Wazuh; Splunk keeps everything; high-severity alerts go on to SOAR</text>
+<path class="edge" d="M250 140 C300 140 280 240 330 240" marker-end="url(#dataflow-arrow)"/>
+<path class="edge" d="M250 240 L330 240" marker-end="url(#dataflow-arrow)"/>
+<path class="edge" d="M250 340 C300 340 280 240 330 240" marker-end="url(#dataflow-arrow)"/>
+<path class="edge" d="M250 340 C410 340 410 365 570 365" marker-end="url(#dataflow-arrow)"/>
+<path class="edge" d="M480 240 C542 240 508 365 570 365" marker-end="url(#dataflow-arrow)"/>
+<path class="edge" d="M480 240 C529 240 521 142 570 142" marker-end="url(#dataflow-arrow)"/>
+<path class="edge" d="M740 142 C775 142 775 134 810 134" marker-end="url(#dataflow-arrow)"/>
+<path class="edge" d="M935 172 L935 206" marker-end="url(#dataflow-arrow)"/>
+<path class="edge" d="M935 266 L935 300" marker-end="url(#dataflow-arrow)"/>
+<path class="edge" d="M935 370 L935 414" marker-end="url(#dataflow-arrow)"/>
+<path class="flow" d="M250 140 C300 140 280 240 330 240"/>
+<path class="flow" d="M250 240 L330 240"/>
+<path class="flow" d="M250 340 C300 340 280 240 330 240"/>
+<path class="flow" d="M250 340 C410 340 410 365 570 365"/>
+<path class="flow" d="M480 240 C542 240 508 365 570 365"/>
+<path class="flow" d="M480 240 C529 240 521 142 570 142"/>
+<path class="flow" d="M740 142 C775 142 775 134 810 134"/>
+<path class="flow" d="M935 172 L935 206"/>
+<path class="flow" d="M935 266 L935 300"/>
+<path class="flow" d="M935 370 L935 414"/>
+<circle class="dot" r="6.5" fill="#2b7bbf" opacity="0"><animateMotion begin="0s" dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0001;0.1111;1" path="M250 140 C300 140 280 240 330 240"/><animate attributeName="opacity" begin="0s" dur="9s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.0001;0.1131;1"/></circle>
+<circle class="dot" r="6.5" fill="#2b7bbf" opacity="0"><animateMotion begin="0s" dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0333;0.1333;1" path="M250 240 L330 240"/><animate attributeName="opacity" begin="0s" dur="9s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.0333;0.1353;1"/></circle>
+<circle class="dot" r="6.5" fill="#2b7bbf" opacity="0"><animateMotion begin="0s" dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0556;0.1556;1" path="M250 340 C300 340 280 240 330 240"/><animate attributeName="opacity" begin="0s" dur="9s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.0556;0.1576;1"/></circle>
+<circle class="dot" r="6.5" fill="#2b7bbf" opacity="0"><animateMotion begin="0s" dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0556;0.2333;1" path="M250 340 C410 340 410 365 570 365"/><animate attributeName="opacity" begin="0s" dur="9s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.0556;0.2353;1"/></circle>
+<circle class="dot" r="6.5" fill="#2b7bbf" opacity="0"><animateMotion begin="0s" dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1778;0.3000;1" path="M480 240 C542 240 508 365 570 365"/><animate attributeName="opacity" begin="0s" dur="9s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.1778;0.3020;1"/></circle>
+<circle class="dot" r="6.5" fill="#d4a017" opacity="0"><animateMotion begin="0s" dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1778;0.3000;1" path="M480 240 C529 240 521 142 570 142"/><animate attributeName="opacity" begin="0s" dur="9s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.1778;0.3020;1"/></circle>
+<circle class="dot" r="6.5" fill="#d4a017" opacity="0"><animateMotion begin="0s" dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.3222;0.4000;1" path="M740 142 C775 142 775 134 810 134"/><animate attributeName="opacity" begin="0s" dur="9s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.3222;0.4020;1"/></circle>
+<circle class="dot" r="6.5" fill="#d4a017" opacity="0"><animateMotion begin="0s" dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.4222;0.4778;1" path="M935 172 L935 206"/><animate attributeName="opacity" begin="0s" dur="9s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.4222;0.4798;1"/></circle>
+<circle class="dot" r="6.5" fill="#d4a017" opacity="0"><animateMotion begin="0s" dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.5000;0.5556;1" path="M935 266 L935 300"/><animate attributeName="opacity" begin="0s" dur="9s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.5000;0.5576;1"/></circle>
+<circle class="dot" r="6.5" fill="#2e8b57" opacity="0"><animateMotion begin="0s" dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.6556;0.7222;1" path="M935 370 L935 414"/><animate attributeName="opacity" begin="0s" dur="9s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.6556;0.7242;1"/></circle>
+<rect x="379" y="289" width="142" height="22" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+<text class="lb" x="450" y="304" text-anchor="middle">alerts + archives</text>
+<rect x="464" y="141" width="112" height="22" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+<text class="lb" x="520" y="156" text-anchor="middle">high-severity</text>
+<rect x="952" y="381" width="75" height="22" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+<text class="lb" x="990" y="396" text-anchor="middle">approved</text>
+<rect x="40" y="110" width="210" height="60" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text class="t" x="145.0" y="145" text-anchor="middle">Endpoints / AD / Ubuntu</text>
+<rect x="40" y="200" width="210" height="80" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text class="t" x="145.0" y="227" text-anchor="middle">WEB01 WAF logs</text>
+<text class="s" x="145.0" y="245" text-anchor="middle">ModSecurity audit</text>
+<text class="s" x="145.0" y="263" text-anchor="middle">access log</text>
+<rect x="40" y="310" width="210" height="60" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text class="t" x="145.0" y="345" text-anchor="middle">OPNsense / Suricata</text>
+<rect class="dataflow-g_W" opacity="0" x="322" y="192" width="166" height="96" rx="16" fill="none" stroke="#0f766e" stroke-width="6" stroke-opacity=".35"><animate attributeName="opacity" begin="0s" dur="9s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.1061;0.1211;0.2256;0.2656;1.0000"/></rect>
+<rect x="330" y="200" width="150" height="80" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text class="t" x="405.0" y="236" text-anchor="middle">Wazuh</text>
+<text class="s" x="405.0" y="254" text-anchor="middle">SIEM</text>
+<rect class="dataflow-g_N" opacity="0" x="562" y="102" width="186" height="80" rx="16" fill="none" stroke="#7b52ab" stroke-width="6" stroke-opacity=".35"><animate attributeName="opacity" begin="0s" dur="9s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.2950;0.3100;0.3700;0.4100;1.0000"/></rect>
+<rect x="570" y="110" width="170" height="64" rx="12" fill="#ffffff" stroke="#7b52ab" stroke-width="2"/>
+<text class="t" x="655.0" y="147" text-anchor="middle">n8n SOAR</text>
+<rect class="dataflow-g_S" opacity="0" x="562" y="322" width="186" height="86" rx="16" fill="none" stroke="#2b7bbf" stroke-width="6" stroke-opacity=".35"><animate attributeName="opacity" begin="0s" dur="9s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.2283;0.2433;0.3700;0.4100;1.0000"/></rect>
+<rect x="570" y="330" width="170" height="70" rx="12" fill="#ffffff" stroke="#2b7bbf" stroke-width="2"/>
+<text class="t" x="655.0" y="361" text-anchor="middle">Splunk</text>
+<text class="s" x="655.0" y="379" text-anchor="middle">wazuh · wazuh_archives</text>
+<rect class="dataflow-g_EN" opacity="0" x="802" y="88" width="266" height="92" rx="16" fill="none" stroke="#7b52ab" stroke-width="6" stroke-opacity=".35"><animate attributeName="opacity" begin="0s" dur="9s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.3950;0.4100;0.4700;0.5100;1.0000"/></rect>
+<rect x="810" y="96" width="250" height="76" rx="12" fill="#ffffff" stroke="#7b52ab" stroke-width="2"/>
+<text class="t" x="935.0" y="130" text-anchor="middle">Enrichment</text>
+<text class="s" x="935.0" y="148" text-anchor="middle">MISP · VirusTotal · AbuseIPDB</text>
+<rect class="dataflow-g_T" opacity="0" x="802" y="198" width="266" height="76" rx="16" fill="none" stroke="#2b7bbf" stroke-width="6" stroke-opacity=".35"><animate attributeName="opacity" begin="0s" dur="9s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.4728;0.4878;0.5478;0.5878;1.0000"/></rect>
+<rect x="810" y="206" width="250" height="60" rx="12" fill="#ffffff" stroke="#2b7bbf" stroke-width="2"/>
+<text class="t" x="935.0" y="241" text-anchor="middle">TheHive case</text>
+<rect class="dataflow-g_SL" opacity="0" x="802" y="292" width="266" height="86" rx="16" fill="none" stroke="#b7791f" stroke-width="6" stroke-opacity=".35"><animate attributeName="opacity" begin="0s" dur="9s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.5506;0.5656;0.6256;0.6656;1.0000"/></rect>
+<rect x="810" y="300" width="250" height="70" rx="12" fill="#fffbeb" stroke="#b7791f" stroke-width="2"/>
+<text class="t" x="935.0" y="331" text-anchor="middle">Slack: signed</text>
+<text class="s" x="935.0" y="349" text-anchor="middle">human approval</text>
+<rect class="dataflow-g_R" opacity="0" x="802" y="406" width="266" height="76" rx="16" fill="none" stroke="#2e8b57" stroke-width="6" stroke-opacity=".35"><animate attributeName="opacity" begin="0s" dur="9s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.7172;0.7322;0.7922;0.8322;1.0000"/></rect>
+<rect x="810" y="414" width="250" height="60" rx="12" fill="#ecfdf5" stroke="#2e8b57" stroke-width="2"/>
+<text class="t" x="935.0" y="449" text-anchor="middle">Scoped response</text>
+<circle cx="38" cy="511" r="6" fill="#2b7bbf"/><text class="lg" x="50" y="515">logs and data</text>
+<circle cx="166.60000000000002" cy="511" r="6" fill="#d4a017"/><text class="lg" x="178.60000000000002" y="515">alert or finding</text>
+<circle cx="313.8" cy="511" r="6" fill="#2e8b57"/><text class="lg" x="325.8" y="515">proven / approved</text>
+<text x="32" y="546" style="font-size:15px;font-weight:700;fill:#0f172a">Nothing is contained automatically: a person approves every response in Slack.</text>
+<text x="32" y="568" style="font-size:14px;fill:#475569">Splunk keeps the alerts and every event, so “logged but not alerted” activity can be hunted.</text>
+</svg>

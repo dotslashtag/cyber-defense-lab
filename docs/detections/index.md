@@ -82,6 +82,8 @@ and W1 fired. Off the list, **W1 fired and the IOC rule stayed silent**: the beh
 layer caught the attacker the IOC layer missed. And the SQL injection from OP-005, sent
 again with W1 live, now raises a level-10 alert where it used to be logged-only.
 
+![The same SQL injection, before and after W1: the WAF flags it as an attack (CRS 949110); the old generic rule 31122 only reports a level-5 server error; W1 (rule 510160) raises a level-10 web attack alert. Retested live on 2026-11-15.](../assets/img/workflows/w1-story.svg)
+
 **Proving W1 is quiet, not just silent.** A week without false alerts meant little: nobody
 had used the app. Replaying W1's logic over all of WEB01's history, and then using the app
 as a normal visitor, showed three of Juice Shop's own requests scoring as attacks: an HTTP

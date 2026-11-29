@@ -1,0 +1,95 @@
+<svg id="evtxhunter-root" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 550" width="1100" height="550" role="img" aria-label="EVTX Hunter. Readers take .evtx files and Wazuh archives (json or log) and turn them into one flat event format. The Hunt step runs the rules from detections/sigma and produces findings. Readers also build a process tree from Sysmon event ID 1. Findings and the process tree go into a Markdown report; findings are also written as JSON and sent to an n8n webhook that opens a TheHive case.">
+<style>
+  #evtxhunter-root text { font-family: Inter, "Segoe UI", Helvetica, Arial, sans-serif; }
+  #evtxhunter-root .h  { font-size: 22px; font-weight: 800; fill: #0f172a; }
+  #evtxhunter-root .sub{ font-size: 14px; fill: #475569; }
+  #evtxhunter-root .t  { font-size: 15px; font-weight: 700; fill: #0f172a; }
+  #evtxhunter-root .s  { font-size: 12.5px; fill: #475569; }
+  #evtxhunter-root .lb { font-size: 12px; font-weight: 600; fill: #334155; }
+  #evtxhunter-root .lg { font-size: 12.5px; fill: #475569; }
+  #evtxhunter-root .edge { fill: none; stroke: #94a3b8; stroke-width: 2.2; }
+  #evtxhunter-root .flow { fill: none; stroke: #0f766e; stroke-width: 2.2; stroke-opacity: .25; stroke-dasharray: 7 9;
+          animation: evtxhunter-flow 1.4s linear infinite; }
+  @keyframes evtxhunter-flow { to { stroke-dashoffset: -32; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    #evtxhunter-root .flow { animation: none; display: none; }
+    #evtxhunter-root .dot { display: none; }
+    #evtxhunter-root [class^="evtxhunter-g_"] { display: none !important; }
+    #evtxhunter-root [class^="evtxhunter-o_"] { display: none !important; }
+  }
+</style>
+<defs><marker id="evtxhunter-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+  orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker></defs>
+<rect x="0" y="0" width="1100" height="550" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
+<text class="h" x="32" y="46">EVTX Hunter: the CI-tested Sigma rules, run on saved logs</text>
+<text class="sub" x="32" y="71">Read .evtx files or Wazuh archives, hunt with the same Sigma rules, report or send to TheHive</text>
+<path class="edge" d="M240 140 C271 140 269 202 300 202" marker-end="url(#evtxhunter-arrow)"/>
+<path class="edge" d="M240 237 C270 237 270 202 300 202" marker-end="url(#evtxhunter-arrow)"/>
+<path class="edge" d="M460 202 L560 202" marker-end="url(#evtxhunter-arrow)"/>
+<path class="edge" d="M630 296 L630 234" marker-end="url(#evtxhunter-arrow)"/>
+<path class="edge" d="M380 234 L380 330" marker-end="url(#evtxhunter-arrow)"/>
+<path class="edge" d="M700 202 L790 202" marker-end="url(#evtxhunter-arrow)"/>
+<path class="edge" d="M850 234 L850 330" marker-end="url(#evtxhunter-arrow)"/>
+<path class="edge" d="M470 363 L775 363" marker-end="url(#evtxhunter-arrow)"/>
+<path class="edge" d="M910 202 L960 202" marker-end="url(#evtxhunter-arrow)"/>
+<path class="edge" d="M1020 234 L1020 330" marker-end="url(#evtxhunter-arrow)"/>
+<path class="flow" d="M240 140 C271 140 269 202 300 202"/>
+<path class="flow" d="M240 237 C270 237 270 202 300 202"/>
+<path class="flow" d="M460 202 L560 202"/>
+<path class="flow" d="M630 296 L630 234"/>
+<path class="flow" d="M380 234 L380 330"/>
+<path class="flow" d="M700 202 L790 202"/>
+<path class="flow" d="M850 234 L850 330"/>
+<path class="flow" d="M470 363 L775 363"/>
+<path class="flow" d="M910 202 L960 202"/>
+<path class="flow" d="M1020 234 L1020 330"/>
+<circle class="dot" r="6.5" fill="#2b7bbf" opacity="0"><animateMotion begin="0s" dur="8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0001;0.1000;1" path="M240 140 C271 140 269 202 300 202"/><animate attributeName="opacity" begin="0s" dur="8s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.0001;0.1020;1"/></circle>
+<circle class="dot" r="6.5" fill="#2b7bbf" opacity="0"><animateMotion begin="0s" dur="8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0250;0.1250;1" path="M240 237 C270 237 270 202 300 202"/><animate attributeName="opacity" begin="0s" dur="8s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.0250;0.1270;1"/></circle>
+<circle class="dot" r="6.5" fill="#2b7bbf" opacity="0"><animateMotion begin="0s" dur="8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1500;0.2250;1" path="M460 202 L560 202"/><animate attributeName="opacity" begin="0s" dur="8s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.1500;0.2270;1"/></circle>
+<circle class="dot" r="6.5" fill="#2b7bbf" opacity="0"><animateMotion begin="0s" dur="8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1500;0.2250;1" path="M630 296 L630 234"/><animate attributeName="opacity" begin="0s" dur="8s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.1500;0.2270;1"/></circle>
+<circle class="dot" r="6.5" fill="#2b7bbf" opacity="0"><animateMotion begin="0s" dur="8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1500;0.2375;1" path="M380 234 L380 330"/><animate attributeName="opacity" begin="0s" dur="8s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.1500;0.2395;1"/></circle>
+<circle class="dot" r="6.5" fill="#d4a017" opacity="0"><animateMotion begin="0s" dur="8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.2500;0.3250;1" path="M700 202 L790 202"/><animate attributeName="opacity" begin="0s" dur="8s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.2500;0.3270;1"/></circle>
+<circle class="dot" r="6.5" fill="#d4a017" opacity="0"><animateMotion begin="0s" dur="8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.3500;0.4375;1" path="M850 234 L850 330"/><animate attributeName="opacity" begin="0s" dur="8s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.3500;0.4395;1"/></circle>
+<circle class="dot" r="6.5" fill="#2b7bbf" opacity="0"><animateMotion begin="0s" dur="8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.2625;0.4375;1" path="M470 363 L775 363"/><animate attributeName="opacity" begin="0s" dur="8s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.2625;0.4395;1"/></circle>
+<circle class="dot" r="6.5" fill="#d4a017" opacity="0"><animateMotion begin="0s" dur="8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.3500;0.4125;1" path="M910 202 L960 202"/><animate attributeName="opacity" begin="0s" dur="8s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.3500;0.4145;1"/></circle>
+<circle class="dot" r="6.5" fill="#d4a017" opacity="0"><animateMotion begin="0s" dur="8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.4375;0.5250;1" path="M1020 234 L1020 330"/><animate attributeName="opacity" begin="0s" dur="8s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.4375;0.5270;1"/></circle>
+<rect x="458" y="127" width="105" height="38" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+<text class="lb" x="510" y="142" text-anchor="middle">one flat</text>
+<text class="lb" x="510" y="158" text-anchor="middle">event format</text>
+<rect x="40" y="112" width="200" height="56" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text class="t" x="140.0" y="145" text-anchor="middle">.evtx files</text>
+<rect x="40" y="202" width="200" height="70" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text class="t" x="140.0" y="233" text-anchor="middle">Wazuh archives</text>
+<text class="s" x="140.0" y="251" text-anchor="middle">.json / .log</text>
+<rect class="evtxhunter-g_R" opacity="0" x="292" y="162" width="176" height="80" rx="16" fill="none" stroke="#0f766e" stroke-width="6" stroke-opacity=".35"><animate attributeName="opacity" begin="0s" dur="8s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.0950;0.1100;0.1700;0.2100;1.0000"/></rect>
+<rect x="300" y="170" width="160" height="64" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text class="t" x="380.0" y="207" text-anchor="middle">Readers</text>
+<rect class="evtxhunter-g_H" opacity="0" x="552" y="162" width="156" height="80" rx="16" fill="none" stroke="#0f766e" stroke-width="6" stroke-opacity=".35"><animate attributeName="opacity" begin="0s" dur="8s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.2200;0.2350;0.2950;0.3350;1.0000"/></rect>
+<rect x="560" y="170" width="140" height="64" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text class="t" x="630.0" y="207" text-anchor="middle">Hunt</text>
+<rect x="535" y="296" width="190" height="50" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text class="t" x="630.0" y="326" text-anchor="middle">detections/sigma</text>
+<rect class="evtxhunter-g_F" opacity="0" x="782" y="162" width="136" height="80" rx="16" fill="none" stroke="#b7791f" stroke-width="6" stroke-opacity=".35"><animate attributeName="opacity" begin="0s" dur="8s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.3200;0.3350;0.3950;0.4350;1.0000"/></rect>
+<rect x="790" y="170" width="120" height="64" rx="12" fill="#fffbeb" stroke="#b7791f" stroke-width="2"/>
+<text class="t" x="850.0" y="207" text-anchor="middle">Findings</text>
+<rect class="evtxhunter-g_T" opacity="0" x="282" y="322" width="196" height="82" rx="16" fill="none" stroke="#0f766e" stroke-width="6" stroke-opacity=".35"><animate attributeName="opacity" begin="0s" dur="8s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.2325;0.2475;0.3075;0.3475;1.0000"/></rect>
+<rect x="290" y="330" width="180" height="66" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text class="t" x="380.0" y="359" text-anchor="middle">Process tree</text>
+<text class="s" x="380.0" y="377" text-anchor="middle">Sysmon EID 1</text>
+<rect class="evtxhunter-g_M" opacity="0" x="767" y="322" width="166" height="82" rx="16" fill="none" stroke="#2b7bbf" stroke-width="6" stroke-opacity=".35"><animate attributeName="opacity" begin="0s" dur="8s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.4325;0.4475;0.5075;0.5475;1.0000"/></rect>
+<rect x="775" y="330" width="150" height="66" rx="12" fill="#ffffff" stroke="#2b7bbf" stroke-width="2"/>
+<text class="t" x="850.0" y="359" text-anchor="middle">Markdown</text>
+<text class="s" x="850.0" y="377" text-anchor="middle">report</text>
+<rect class="evtxhunter-g_J" opacity="0" x="952" y="162" width="136" height="80" rx="16" fill="none" stroke="#2b7bbf" stroke-width="6" stroke-opacity=".35"><animate attributeName="opacity" begin="0s" dur="8s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.4075;0.4225;0.4825;0.5225;1.0000"/></rect>
+<rect x="960" y="170" width="120" height="64" rx="12" fill="#ffffff" stroke="#2b7bbf" stroke-width="2"/>
+<text class="t" x="1020.0" y="207" text-anchor="middle">JSON</text>
+<rect class="evtxhunter-g_WH" opacity="0" x="942" y="322" width="156" height="82" rx="16" fill="none" stroke="#7b52ab" stroke-width="6" stroke-opacity=".35"><animate attributeName="opacity" begin="0s" dur="8s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.5200;0.5350;0.5950;0.6350;1.0000"/></rect>
+<rect x="950" y="330" width="140" height="66" rx="12" fill="#ffffff" stroke="#7b52ab" stroke-width="2"/>
+<text class="t" x="1020.0" y="359" text-anchor="middle">n8n webhook</text>
+<text class="s" x="1020.0" y="377" text-anchor="middle">→ TheHive</text>
+<circle cx="38" cy="471" r="6" fill="#2b7bbf"/><text class="lg" x="50" y="475">logs and data</text>
+<circle cx="166.60000000000002" cy="471" r="6" fill="#d4a017"/><text class="lg" x="178.60000000000002" y="475">alert or finding</text>
+<text x="32" y="506" style="font-size:15px;font-weight:700;fill:#0f172a">The same Sigma rules the CI tests check, run offline on saved logs.</text>
+<text x="32" y="528" style="font-size:14px;fill:#475569">Clean logs must produce no findings, and the tests check that too.</text>
+</svg>
