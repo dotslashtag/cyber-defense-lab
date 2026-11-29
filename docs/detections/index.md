@@ -82,6 +82,13 @@ and W1 fired. Off the list, **W1 fired and the IOC rule stayed silent**: the beh
 layer caught the attacker the IOC layer missed. And the SQL injection from OP-005, sent
 again with W1 live, now raises a level-10 alert where it used to be logged-only.
 
+**Proving W1 is quiet, not just silent.** A week without false alerts meant little: nobody
+had used the app. Replaying W1's logic over all of WEB01's history, and then using the app
+as a normal visitor, showed three of Juice Shop's own requests scoring as attacks: an HTTP
+`PUT`, Socket.IO's `text/plain` posts, and an API path named `whoami` (also a Unix command).
+The fix went into the WAF's policy, not the detection. Afterwards 66 normal requests raised
+nothing, and the attacks still raised W1.
+
 <!-- LAYOUT: image grid (side by side). Keep this line and the matching </div> below; edit the images and captions inside -->
 <div class="grid" markdown>
 
