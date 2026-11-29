@@ -191,6 +191,41 @@ attacker during the ignore window. The threshold went to 8 instead (one alert pe
 10-attempt burst, still per source), and alert dedup per incident stays in the SOAR
 layer (Redis idempotency).
 
+### False-positive baselines (2026-11-29)
+
+A detection that hasn't fired only counts as quiet if it was given something benign to stay
+quiet on. Three checks, from weakest to strongest:
+
+1. **Live window**, 2026-11-13 to 11-29: every `510160` and `510162` came from Kali tests;
+   none unexplained. But nobody had used the app in that window, so this proves little.
+2. **W1's logic replayed over history**: every `949110` in `wazuh_archives` since WEB01 was
+   onboarded, grouped by source. The positive control (Kali's 82 attack verdicts) showed the
+   search works. Ten more came from a browser on the admin PC: Juice Shop's normal traffic.
+3. **Normal use of the app** (browsing, searching, opening products) found one more.
+
+| Normal app request | CRS rule (+5) | Cause |
+|---|---|---|
+| `PUT /rest/continue-code/apply/…` | `911100` Method not allowed | CRS allows only `GET HEAD POST OPTIONS` by default |
+| `POST /socket.io/?…transport=polling` | `920420` Content type not allowed | Socket.IO posts `text/plain` |
+| `GET /rest/user/whoami` | `932260` Unix command execution | the path contains `whoami`, which is also a Unix command |
+
+W1 was right to trust the WAF; the WAF's verdict was wrong. So the fix went into the WAF's
+policy, as narrowly as possible: allow `PUT`; skip `920420` only for `text/plain` on
+`/socket.io/`; and stop `932260` inspecting only the **path** of `/rest/user/whoami`. The
+anomaly threshold and the paranoia level are unchanged.
+
+| Check after tuning | Result |
+|---|---|
+| 66 normal requests from a browser | only `920350` (numeric-IP Host header, +3); **no** W1 |
+| Shell command in a `whoami` parameter | `930120` + `932160` → W1 (parameters are still inspected) |
+| `text/plain` POST to another path | `920420` → W1 (the exclusion is narrow) |
+| OP-005's SQL injection and XSS from Kali | W1 for both |
+| W5: 3 mistyped passwords from a browser | 3 × `510161` (L3), **no** `510162` |
+
+**Lesson: Splunk's `spath` parses only the first 5,000 characters of a value.** A
+5,552-character POST event lost its trailing `949110` in `spath`, while
+`rex max_match=0` on `_raw` found it. A missing field isn't always a missing value.
+
 **Lesson: a pasted log line can be cut short.** The first W1 logtest returned `1002` with
 the rule loaded. The ~8 KB audit event had been pasted into an interactive terminal, which
 cuts input lines at ~4096 bytes, and `949110` sits near the end. Feeding the event from a
