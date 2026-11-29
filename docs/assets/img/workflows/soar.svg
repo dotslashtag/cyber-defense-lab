@@ -1,0 +1,119 @@
+<svg id="soar-root" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 650" width="1100" height="650" role="img" aria-label="SOAR workflows. A Wazuh alert of level 7 or more, or rule 510140, goes to SOAR Master v2; brute-force rules 510120 to 510132 go to Brute Force v2. The EVTX Hunter CLI feeds the EVTX Hunter to TheHive workflow. SOAR Master enriches IPs, domains and hashes. SOAR Master, Brute Force and EVTX Hunter all create TheHive alerts. SOAR Master and Brute Force post a Slack approval card; when an analyst clicks, the Response Handler runs, and only an approved request leads to a scoped action: an OPNsense block or an AD account disable.">
+<style>
+  #soar-root text { font-family: Inter, "Segoe UI", Helvetica, Arial, sans-serif; }
+  #soar-root .h  { font-size: 22px; font-weight: 800; fill: #0f172a; }
+  #soar-root .sub{ font-size: 14px; fill: #475569; }
+  #soar-root .t  { font-size: 15px; font-weight: 700; fill: #0f172a; }
+  #soar-root .s  { font-size: 12.5px; fill: #475569; }
+  #soar-root .lb { font-size: 12px; font-weight: 600; fill: #334155; }
+  #soar-root .lg { font-size: 12.5px; fill: #475569; }
+  #soar-root .edge { fill: none; stroke: #94a3b8; stroke-width: 2.2; }
+  #soar-root .flow { fill: none; stroke: #0f766e; stroke-width: 2.2; stroke-opacity: .25; stroke-dasharray: 7 9;
+          animation: soar-flow 1.4s linear infinite; }
+  @keyframes soar-flow { to { stroke-dashoffset: -32; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    #soar-root .flow { animation: none; display: none; }
+    #soar-root .dot { display: none; }
+    #soar-root [class^="soar-g_"] { display: none !important; }
+    #soar-root [class^="soar-o_"] { display: none !important; }
+  }
+</style>
+<defs><marker id="soar-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+  orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker></defs>
+<rect x="0" y="0" width="1100" height="650" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
+<text class="h" x="32" y="46">SOAR: enrich, open a case, wait for a person</text>
+<text class="sub" x="32" y="71">n8n workflows: two entry paths from Wazuh, one from EVTX Hunter; every response needs an analyst&#x27;s click</text>
+<path class="edge" d="M210 245 C275 245 275 162 340 162" marker-end="url(#soar-arrow)"/>
+<path class="edge" d="M210 245 C275 245 275 332 340 332" marker-end="url(#soar-arrow)"/>
+<path class="edge" d="M210 502 L340 502" marker-end="url(#soar-arrow)"/>
+<path class="edge" d="M540 150 C580 150 580 112 620 112" marker-end="url(#soar-arrow)"/>
+<path class="edge" d="M540 150 C580 150 580 160 620 160" marker-end="url(#soar-arrow)"/>
+<path class="edge" d="M540 150 C580 150 580 208 620 208" marker-end="url(#soar-arrow)"/>
+<path class="edge" d="M510 194 C510 287 696 207 696 300" marker-end="url(#soar-arrow)"/>
+<path class="edge" d="M540 180 L572 180 L572 486 L610 486" marker-end="url(#soar-arrow)"/>
+<path class="edge" d="M540 318 C572 318 572 332 605 332" marker-end="url(#soar-arrow)"/>
+<path class="edge" d="M540 346 L572 342 L572 486 L610 486" marker-end="url(#soar-arrow)"/>
+<path class="edge" d="M540 502 C575 502 575 516 610 516" marker-end="url(#soar-arrow)"/>
+<path class="edge" d="M787 332 L880 332" marker-end="url(#soar-arrow)"/>
+<path class="edge" d="M975 300 L975 206" marker-end="url(#soar-arrow)"/>
+<path class="flow" d="M210 245 C275 245 275 162 340 162"/>
+<path class="flow" d="M210 245 C275 245 275 332 340 332"/>
+<path class="flow" d="M210 502 L340 502"/>
+<path class="flow" d="M540 150 C580 150 580 112 620 112"/>
+<path class="flow" d="M540 150 C580 150 580 160 620 160"/>
+<path class="flow" d="M540 150 C580 150 580 208 620 208"/>
+<path class="flow" d="M510 194 C510 287 696 207 696 300"/>
+<path class="flow" d="M540 180 L572 180 L572 486 L610 486"/>
+<path class="flow" d="M540 318 C572 318 572 332 605 332"/>
+<path class="flow" d="M540 346 L572 342 L572 486 L610 486"/>
+<path class="flow" d="M540 502 C575 502 575 516 610 516"/>
+<path class="flow" d="M787 332 L880 332"/>
+<path class="flow" d="M975 300 L975 206"/>
+<circle class="dot" r="6.5" fill="#d4a017" opacity="0"><animateMotion begin="0s" dur="11s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0001;0.0909;1" path="M210 245 C275 245 275 162 340 162"/><animate attributeName="opacity" begin="0s" dur="11s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.0001;0.0929;1"/></circle>
+<circle class="dot" r="6.5" fill="#d4a017" opacity="0"><animateMotion begin="0s" dur="11s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.5455;0.6364;1" path="M210 245 C275 245 275 332 340 332"/><animate attributeName="opacity" begin="0s" dur="11s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.5455;0.6384;1"/></circle>
+<circle class="dot" r="6.5" fill="#2b7bbf" opacity="0"><animateMotion begin="0s" dur="11s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0273;0.1182;1" path="M210 502 L340 502"/><animate attributeName="opacity" begin="0s" dur="11s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.0273;0.1202;1"/></circle>
+<circle class="dot" r="6.5" fill="#2b7bbf" opacity="0"><animateMotion begin="0s" dur="11s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1091;0.1727;1" path="M540 150 C580 150 580 112 620 112"/><animate attributeName="opacity" begin="0s" dur="11s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.1091;0.1747;1"/></circle>
+<circle class="dot" r="6.5" fill="#2b7bbf" opacity="0"><animateMotion begin="0s" dur="11s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1091;0.1727;1" path="M540 150 C580 150 580 160 620 160"/><animate attributeName="opacity" begin="0s" dur="11s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.1091;0.1747;1"/></circle>
+<circle class="dot" r="6.5" fill="#2b7bbf" opacity="0"><animateMotion begin="0s" dur="11s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1091;0.1727;1" path="M540 150 C580 150 580 208 620 208"/><animate attributeName="opacity" begin="0s" dur="11s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.1091;0.1747;1"/></circle>
+<circle class="dot" r="6.5" fill="#d4a017" opacity="0"><animateMotion begin="0s" dur="11s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.2000;0.2909;1" path="M510 194 C510 287 696 207 696 300"/><animate attributeName="opacity" begin="0s" dur="11s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.2000;0.2929;1"/></circle>
+<circle class="dot" r="6.5" fill="#d4a017" opacity="0"><animateMotion begin="0s" dur="11s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.2000;0.3455;1" path="M540 180 L572 180 L572 486 L610 486"/><animate attributeName="opacity" begin="0s" dur="11s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.2000;0.3475;1"/></circle>
+<circle class="dot" r="6.5" fill="#d4a017" opacity="0"><animateMotion begin="0s" dur="11s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.6545;0.7273;1" path="M540 318 C572 318 572 332 605 332"/><animate attributeName="opacity" begin="0s" dur="11s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.6545;0.7293;1"/></circle>
+<circle class="dot" r="6.5" fill="#d4a017" opacity="0"><animateMotion begin="0s" dur="11s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.6545;0.7636;1" path="M540 346 L572 342 L572 486 L610 486"/><animate attributeName="opacity" begin="0s" dur="11s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.6545;0.7656;1"/></circle>
+<circle class="dot" r="6.5" fill="#d4a017" opacity="0"><animateMotion begin="0s" dur="11s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1364;0.2273;1" path="M540 502 C575 502 575 516 610 516"/><animate attributeName="opacity" begin="0s" dur="11s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.1364;0.2293;1"/></circle>
+<circle class="dot" r="6.5" fill="#64748b" opacity="0"><animateMotion begin="0s" dur="11s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.3636;0.4455;1" path="M787 332 L880 332"/><animate attributeName="opacity" begin="0s" dur="11s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.3636;0.4475;1"/></circle>
+<circle class="dot" r="6.5" fill="#64748b" opacity="0"><animateMotion begin="0s" dur="11s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.8000;0.8818;1" path="M787 332 L880 332"/><animate attributeName="opacity" begin="0s" dur="11s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.8000;0.8838;1"/></circle>
+<circle class="dot" r="6.5" fill="#2e8b57" opacity="0"><animateMotion begin="0s" dur="11s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.4636;0.5182;1" path="M975 300 L975 206"/><animate attributeName="opacity" begin="0s" dur="11s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.4636;0.5202;1"/></circle>
+<circle class="dot" r="6.5" fill="#2e8b57" opacity="0"><animateMotion begin="0s" dur="11s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.9000;0.9545;1" path="M975 300 L975 206"/><animate attributeName="opacity" begin="0s" dur="11s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.9000;0.9565;1"/></circle>
+<rect x="161" y="109" width="179" height="22" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+<text class="lb" x="250" y="124" text-anchor="middle">level ≥ 7, rule 510140</text>
+<rect x="179" y="311" width="142" height="38" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+<text class="lb" x="250" y="326" text-anchor="middle">brute-force rules</text>
+<text class="lb" x="250" y="342" text-anchor="middle">510120–510132</text>
+<rect x="770" y="359" width="120" height="22" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+<text class="lb" x="830" y="374" text-anchor="middle">analyst clicks</text>
+<rect x="919" y="242" width="112" height="22" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+<text class="lb" x="975" y="257" text-anchor="middle">approved only</text>
+<rect x="40" y="210" width="170" height="70" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text class="t" x="125.0" y="250" text-anchor="middle">Wazuh alert</text>
+<rect x="40" y="470" width="170" height="64" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text class="t" x="125.0" y="507" text-anchor="middle">EVTX Hunter CLI</text>
+<rect class="soar-g_M" opacity="0" x="332" y="122" width="216" height="80" rx="16" fill="none" stroke="#7b52ab" stroke-width="6" stroke-opacity=".35"><animate attributeName="opacity" begin="0s" dur="11s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.0859;0.1009;0.1609;0.2009;1.0000"/></rect>
+<rect x="340" y="130" width="200" height="64" rx="12" fill="#ffffff" stroke="#7b52ab" stroke-width="2"/>
+<text class="t" x="440.0" y="167" text-anchor="middle">SOAR Master v2</text>
+<rect class="soar-g_B" opacity="0" x="332" y="292" width="216" height="80" rx="16" fill="none" stroke="#7b52ab" stroke-width="6" stroke-opacity=".35"><animate attributeName="opacity" begin="0s" dur="11s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.6314;0.6464;0.7064;0.7464;1.0000"/></rect>
+<rect x="340" y="300" width="200" height="64" rx="12" fill="#ffffff" stroke="#7b52ab" stroke-width="2"/>
+<text class="t" x="440.0" y="337" text-anchor="middle">Brute Force v2</text>
+<rect class="soar-g_X" opacity="0" x="332" y="462" width="216" height="80" rx="16" fill="none" stroke="#7b52ab" stroke-width="6" stroke-opacity=".35"><animate attributeName="opacity" begin="0s" dur="11s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.1132;0.1282;0.1882;0.2282;1.0000"/></rect>
+<rect x="340" y="470" width="200" height="64" rx="12" fill="#ffffff" stroke="#7b52ab" stroke-width="2"/>
+<text class="t" x="440.0" y="498" text-anchor="middle">EVTX Hunter</text>
+<text class="s" x="440.0" y="516" text-anchor="middle">→ TheHive</text>
+<rect class="soar-g_EI" opacity="0" x="612" y="84" width="166" height="56" rx="16" fill="none" stroke="#7b52ab" stroke-width="6" stroke-opacity=".35"><animate attributeName="opacity" begin="0s" dur="11s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.1677;0.1827;0.2427;0.2827;1.0000"/></rect>
+<rect x="620" y="92" width="150" height="40" rx="12" fill="#ffffff" stroke="#7b52ab" stroke-width="2"/>
+<text class="t" x="695.0" y="117" text-anchor="middle">Enrich IP</text>
+<rect class="soar-g_ED" opacity="0" x="612" y="132" width="166" height="56" rx="16" fill="none" stroke="#7b52ab" stroke-width="6" stroke-opacity=".35"><animate attributeName="opacity" begin="0s" dur="11s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.1677;0.1827;0.2427;0.2827;1.0000"/></rect>
+<rect x="620" y="140" width="150" height="40" rx="12" fill="#ffffff" stroke="#7b52ab" stroke-width="2"/>
+<text class="t" x="695.0" y="165" text-anchor="middle">Enrich Domain</text>
+<rect class="soar-g_EH" opacity="0" x="612" y="180" width="166" height="56" rx="16" fill="none" stroke="#7b52ab" stroke-width="6" stroke-opacity=".35"><animate attributeName="opacity" begin="0s" dur="11s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.1677;0.1827;0.2427;0.2827;1.0000"/></rect>
+<rect x="620" y="188" width="150" height="40" rx="12" fill="#ffffff" stroke="#7b52ab" stroke-width="2"/>
+<text class="t" x="695.0" y="213" text-anchor="middle">Enrich Hash</text>
+<rect class="soar-g_S" opacity="0" x="597" y="292" width="198" height="80" rx="16" fill="none" stroke="#b7791f" stroke-width="6" stroke-opacity=".35"><animate attributeName="opacity" begin="0s" dur="11s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0.0000;0.2859;0.3009;0.3609;0.4009;0.7223;0.7373;0.7973;0.8373;1.0000"/></rect>
+<rect x="605" y="300" width="182" height="64" rx="12" fill="#fffbeb" stroke="#b7791f" stroke-width="2"/>
+<text class="t" x="696.0" y="337" text-anchor="middle">Slack approval card</text>
+<rect class="soar-g_T" opacity="0" x="602" y="462" width="186" height="80" rx="16" fill="none" stroke="#2b7bbf" stroke-width="6" stroke-opacity=".35"><animate attributeName="opacity" begin="0s" dur="11s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0;1;1;0;0;1;1;0;0" keyTimes="0.0000;0.2223;0.2373;0.2973;0.3373;0.3405;0.3555;0.4155;0.4555;0.7586;0.7736;0.8336;0.8736;1.0000"/></rect>
+<rect x="610" y="470" width="170" height="64" rx="12" fill="#ffffff" stroke="#2b7bbf" stroke-width="2"/>
+<text class="t" x="695.0" y="507" text-anchor="middle">TheHive alert</text>
+<rect class="soar-g_R" opacity="0" x="872" y="292" width="206" height="80" rx="16" fill="none" stroke="#7b52ab" stroke-width="6" stroke-opacity=".35"><animate attributeName="opacity" begin="0s" dur="11s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0.0000;0.4405;0.4555;0.5155;0.5555;0.8768;0.8918;0.9518;0.9918;1.0000"/></rect>
+<rect x="880" y="300" width="190" height="64" rx="12" fill="#ffffff" stroke="#7b52ab" stroke-width="2"/>
+<text class="t" x="975.0" y="337" text-anchor="middle">Response Handler</text>
+<rect class="soar-g_A" opacity="0" x="872" y="122" width="206" height="92" rx="16" fill="none" stroke="#2e8b57" stroke-width="6" stroke-opacity=".35"><animate attributeName="opacity" begin="0s" dur="11s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0.0000;0.5132;0.5282;0.5882;0.6282;0.9495;0.9645;0.9646;1.0000;1.0000"/></rect>
+<rect x="880" y="130" width="190" height="76" rx="12" fill="#ecfdf5" stroke="#2e8b57" stroke-width="2"/>
+<text class="t" x="975.0" y="164" text-anchor="middle">Scoped action</text>
+<text class="s" x="975.0" y="182" text-anchor="middle">OPNsense block / AD disable</text>
+<circle cx="38" cy="571" r="6" fill="#2b7bbf"/><text class="lg" x="50" y="575">logs and data</text>
+<circle cx="166.60000000000002" cy="571" r="6" fill="#d4a017"/><text class="lg" x="178.60000000000002" y="575">alert or finding</text>
+<circle cx="313.8" cy="571" r="6" fill="#2e8b57"/><text class="lg" x="325.8" y="575">proven / approved</text>
+<circle cx="467.20000000000005" cy="571" r="6" fill="#64748b"/><text class="lg" x="479.20000000000005" y="575">next step</text>
+<text x="32" y="606" style="font-size:15px;font-weight:700;fill:#0f172a">Enrichment and cases are automatic; actions are not. The AI triage note cannot authorize anything.</text>
+<text x="32" y="628" style="font-size:14px;fill:#475569">Each click is signature- and approver-checked, then runs only the approved, policy-permitted action.</text>
+</svg>
