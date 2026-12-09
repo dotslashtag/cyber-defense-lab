@@ -28,9 +28,11 @@ Traffic between zones is **default-deny**. Paths opened for an exercise are
 logged and time-limited, then closed (disabled or removed) and checked closed
 afterward.
 
-**Hardened 2026-11-09.** A review found two ways around the firewall: VMware host
-adapters on the TARGET and ATTACK networks, and a VMware NAT adapter on Kali, which
-together gave the attack VM an unfiltered path to TARGET, the host and the home network.
+**Hardened 2026-11-09.** A deny test after a firewall update, and a check that followed,
+found two ways from the lab to the home network. One went **around** OPNsense: a VMware NAT
+adapter on Kali, together with the host's adapters on the TARGET and ATTACK networks. The
+other went **through** it: internet rules whose destination "any" also matched private
+networks. Full write-up: [Postmortem: two ways out of the lab](segmentation-postmortem.md).
 Now:
 
 - Every lab VM has **one network adapter**, on its own zone. No VMware NAT or bridged

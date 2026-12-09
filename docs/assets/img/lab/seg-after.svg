@@ -1,0 +1,71 @@
+<svg id="segafter-root" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" width="1100" height="520" role="img" aria-label="After the fix. Kali has one adapter, so all its traffic goes through OPNsense. OPNsense blocks ATTACK to TARGET by default deny and blocks the home network, because the internet rules now exclude private networks; internet access still works. The Windows host sits on MGMT only and reaches the other zones through OPNsense.">
+<style>
+  #segafter-root text { font-family: Inter, "Segoe UI", Helvetica, Arial, sans-serif; }
+  #segafter-root .h  { font-size: 22px; font-weight: 800; fill: #0f172a; }
+  #segafter-root .sub{ font-size: 14px; fill: #475569; }
+  #segafter-root .t  { font-size: 15px; font-weight: 700; fill: #0f172a; }
+  #segafter-root .s  { font-size: 12.5px; fill: #475569; }
+  #segafter-root .lb { font-size: 12px; font-weight: 600; fill: #334155; }
+  #segafter-root .lg { font-size: 12.5px; fill: #475569; }
+  #segafter-root .edge { fill: none; stroke: #94a3b8; stroke-width: 2.2; }
+  #segafter-root .flow { fill: none; stroke: #0f766e; stroke-width: 2.2; stroke-opacity: .25; stroke-dasharray: 7 9;
+          animation: segafter-flow 1.4s linear infinite; }
+  @keyframes segafter-flow { to { stroke-dashoffset: -32; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    #segafter-root .flow { animation: none; display: none; }
+    #segafter-root .dot { display: none; }
+    #segafter-root [class^="segafter-g_"] { display: none !important; }
+    #segafter-root [class^="segafter-o_"] { display: none !important; }
+  }
+</style>
+<defs><marker id="segafter-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+  orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker></defs>
+<rect x="0" y="0" width="1100" height="520" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
+<text class="h" x="32" y="46">After: one way out, through the firewall</text>
+<text class="sub" x="32" y="71">One adapter per VM, the host on MGMT only, internet rules exclude private networks</text>
+<path class="edge" d="M210 235 C270 235 270 286 330 286" marker-end="url(#segafter-arrow)"/>
+<path class="edge" d="M210 375 C270 375 270 314 330 314" marker-end="url(#segafter-arrow)"/>
+<path class="edge" d="M540 284 C690 284 690 125 840 125" stroke-dasharray="2 6" marker-end="url(#segafter-arrow)"/>
+<path class="edge" d="M540 300 C690 300 690 265 840 265" marker-end="url(#segafter-arrow)"/>
+<path class="edge" d="M540 316 C690 316 690 405 840 405" stroke-dasharray="2 6" marker-end="url(#segafter-arrow)"/>
+<path class="flow" d="M210 235 C270 235 270 286 330 286"/>
+<path class="flow" d="M210 375 C270 375 270 314 330 314"/>
+<path class="flow" d="M540 300 C690 300 690 265 840 265"/>
+<circle class="dot" r="6.5" fill="#c0392b" opacity="0"><animateMotion begin="0s" dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0167;0.1500;1" path="M210 235 C270 235 270 286 330 286"/><animate attributeName="opacity" begin="0s" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.0167;0.1520;1"/></circle>
+<circle class="dot" r="6.5" fill="#2b7bbf" opacity="0"><animateMotion begin="0s" dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.5000;0.6333;1" path="M210 375 C270 375 270 314 330 314"/><animate attributeName="opacity" begin="0s" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.5000;0.6353;1"/></circle>
+<circle class="dot" r="6.5" fill="#2e8b57" opacity="0"><animateMotion begin="0s" dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1833;0.3333;1" path="M540 300 C690 300 690 265 840 265"/><animate attributeName="opacity" begin="0s" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.1833;0.3353;1"/></circle>
+<rect x="202" y="377" width="157" height="22" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+<text class="lb" x="280" y="392" text-anchor="middle">routes via OPNsense</text>
+<rect x="604" y="139" width="171" height="22" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+<text class="lb" x="690" y="154" text-anchor="middle">blocked: default deny</text>
+<rect x="623" y="257" width="134" height="22" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+<text class="lb" x="690" y="272" text-anchor="middle">not PRIVATE_NETS</text>
+<rect x="656" y="381" width="68" height="22" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+<text class="lb" x="690" y="396" text-anchor="middle">blocked</text>
+<rect x="40" y="200" width="170" height="70" rx="12" fill="#ffffff" stroke="#c0392b" stroke-width="2"/>
+<text class="t" x="125.0" y="231" text-anchor="middle">Kali</text>
+<text class="s" x="125.0" y="249" text-anchor="middle">one adapter</text>
+<rect x="40" y="340" width="170" height="70" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text class="t" x="125.0" y="371" text-anchor="middle">Windows host</text>
+<text class="s" x="125.0" y="389" text-anchor="middle">MGMT only</text>
+<rect class="segafter-g_FW" opacity="0" x="322" y="252" width="226" height="96" rx="16" fill="none" stroke="#0f766e" stroke-width="6" stroke-opacity=".35"><animate attributeName="opacity" begin="0s" dur="6s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0.0000;0.1450;0.1600;0.2200;0.2600;0.6283;0.6433;0.7033;0.7433;1.0000"/></rect>
+<rect x="330" y="260" width="210" height="80" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text class="t" x="435.0" y="296" text-anchor="middle">OPNsense</text>
+<text class="s" x="435.0" y="314" text-anchor="middle">every path passes here</text>
+<rect x="840" y="90" width="220" height="70" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text class="t" x="950.0" y="121" text-anchor="middle">WEB01</text>
+<text class="s" x="950.0" y="139" text-anchor="middle">TARGET zone</text>
+<rect class="segafter-g_NET" opacity="0" x="832" y="222" width="236" height="86" rx="16" fill="none" stroke="#2e8b57" stroke-width="6" stroke-opacity=".35"><animate attributeName="opacity" begin="0s" dur="6s" repeatCount="indefinite" calcMode="linear" values="0;0;1;1;0;0" keyTimes="0.0000;0.3283;0.3433;0.4033;0.4433;1.0000"/></rect>
+<rect x="840" y="230" width="220" height="70" rx="12" fill="#ecfdf5" stroke="#2e8b57" stroke-width="2"/>
+<text class="t" x="950.0" y="261" text-anchor="middle">Internet</text>
+<text class="s" x="950.0" y="279" text-anchor="middle">allowed</text>
+<rect x="840" y="370" width="220" height="70" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text class="t" x="950.0" y="401" text-anchor="middle">Home network</text>
+<text class="s" x="950.0" y="419" text-anchor="middle">blocked</text>
+<circle cx="38" cy="441" r="6" fill="#c0392b"/><text class="lg" x="50" y="445">attack activity</text>
+<circle cx="179.0" cy="441" r="6" fill="#2b7bbf"/><text class="lg" x="191.0" y="445">logs and data</text>
+<circle cx="307.6" cy="441" r="6" fill="#2e8b57"/><text class="lg" x="319.6" y="445">proven / approved</text>
+<text x="32" y="476" style="font-size:15px;font-weight:700;fill:#0f172a">Tested 2026-11-09: Kali to WEB01 filtered and logged; Kali to the home router and DNS blocked.</text>
+<text x="32" y="498" style="font-size:14px;fill:#475569">Internet, DNS and time still work in both zones. Exercise exceptions are logged, then disabled.</text>
+</svg>
