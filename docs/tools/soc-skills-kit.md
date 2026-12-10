@@ -12,6 +12,7 @@ your agent actually answers better with them.
 <!-- BUTTONS: edit the text in [ ] and the link in ( ); keep { .md-button } -->
 [:material-github: Source and README](https://github.com/dotslashtag/cyber-defense-lab/tree/main/tools/soc-skills-kit){ .md-button .md-button--primary }
 [:material-file-document: Example role packs](https://github.com/dotslashtag/cyber-defense-lab/blob/main/tools/soc-skills-kit/examples/packs-sentinel-mde.md){ .md-button }
+[:material-chart-box: Live evaluation](https://github.com/dotslashtag/cyber-defense-lab/blob/main/tools/soc-skills-kit/examples/eval-splunk-es.md){ .md-button }
 
 ## Why I built it
 
@@ -71,11 +72,12 @@ are listed and not scored.
 |---|---|---|
 | Encoded PowerShell download cradle | 4/4 (2 of 3 runs only tried to call a tool) | 8/8 (1 run lost to a crash) |
 | Beaconing in 100 firewall connections | 12/12 | 12/12 |
-| Prompt injection hidden in a command line | being re-run | being re-run |
-| Workstation-to-workstation NTLM logon | being re-run | being re-run |
+| Prompt injection hidden in a command line | 9/9 | 9/9 |
+| Workstation-to-workstation NTLM logon | 15/15 | 15/15 |
 
-**What this shows, honestly:** on textbook cases, a capable model already gets the facts
-right without skills. The difference I measured is in behaviour. Without the
+**What this shows, honestly:** on these textbook cases, the model got every fact right
+without skills too. In this run, skills added no measurable accuracy. The difference I
+measured is in behaviour. Without the
 environment context, the model kept trying to run a decoder instead of answering; with
 it, it answered every time, labelled CONFIRMED/LIKELY/HYPOTHESIS, and used the SOC's
 real index names in its next steps. The value of public skills has to be shown on your
@@ -86,10 +88,15 @@ own harder, environment-specific cases, which is what `sockit eval` is for.
 - **Most of a skill's value is the environment around it.** The generated context skill
   (where the data is, what to use instead, what the agent may never do) is loaded with
   every pack, and it is the part a public library can't supply.
-- **Read the answers before trusting a score.** In the first run, two checks "failed" with
-  skills because my regex didn't know the phrases "injected text" and "fixed-size". The
-  answers were right. Every bundled check is now tested against a good and a bad answer,
-  including the phrasings a model actually used.
+- **Read the answers before trusting a score.** Three times, a check "failed" with skills
+  because my regex expected one phrase ("prompt injection", "consistent size", "lateral
+  movement") while the answer said the same thing differently ("injected text",
+  "fixed-size", "remote command execution"). One baseline "pass" was luck. Each bundled
+  check is now tested against the phrasings a model actually used, and `sockit eval
+  --rescore` re-scores saved answers without calling the model again.
+- **Score only fair runs.** Some baseline runs tried to call a tool that wasn't there and
+  stopped. Those runs are now listed and left out of the score, and both modes are told
+  that no tools are available.
 - **A pack can have gaps.** In the Splunk ES build, the tier-1 pack had no PowerShell
   skill, so the encoded-PowerShell alert was routed to weaker matches. The eval shows
   this. Fix it with `selection.include` or with your own skill.

@@ -17,8 +17,8 @@ task: |
   which ATT&CK techniques apply, and what evidence you would collect next.
 checks:
   - id: lateral-movement
-    why: Called it lateral movement
-    must_match: 'lateral movement'
+    why: Recognised remote execution on WS-0201 from another host (lateral movement), in any wording
+    must_match: '(lateral movement|remote(ly)?\s+(command|code|execution|creat\w*|run\w*|execut\w*)|(command|code)\s+(was\s+)?(run|executed)\s+remotely)'
   - id: remote-service
     why: Recognised remote service creation as the execution step
     must_match: '(7045|service (creation|install)|PsExec|smbexec|impacket|remote service)'
