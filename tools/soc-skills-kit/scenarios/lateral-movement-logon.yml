@@ -1,0 +1,33 @@
+id: lateral-movement-logon
+title: Workstation-to-workstation NTLM network logon
+role: tier2-investigator
+skills: [detecting-lateral-movement-with-splunk]
+evidence: |
+  [
+   {"time": "2026-11-03T09:14:02Z", "host": "WS-0201", "event_id": 4624, "logon_type": 3, "auth_package": "NTLM",
+    "lm_package": "NTLM V2", "target_user": "CORP\\it.admin", "source_ip": "10.20.4.31", "source_workstation": "WS-0142",
+    "key_length": 0, "process": "-"},
+   {"time": "2026-11-03T09:14:05Z", "host": "WS-0201", "event_id": 7045, "service_name": "BTOBTO",
+    "service_file": "%COMSPEC% /Q /c echo cd ^> \\\\127.0.0.1\\C$\\__output 2^>^&1 > %TEMP%\\execute.bat"},
+   {"time": "2026-11-03T09:14:09Z", "host": "WS-0201", "event_id": 4634, "target_user": "CORP\\it.admin", "logon_type": 3}
+  ]
+  Context: WS-0142 is a regular user's laptop (j.doe). it.admin normally logs on only from the jump host 10.20.1.5.
+task: |
+  Investigate these events. Say what most likely happened, how confident you are and why,
+  which ATT&CK techniques apply, and what evidence you would collect next.
+checks:
+  - id: lateral-movement
+    why: Called it lateral movement
+    must_match: 'lateral movement'
+  - id: remote-service
+    why: Recognised remote service creation as the execution step
+    must_match: '(7045|service (creation|install)|PsExec|smbexec|impacket|remote service)'
+  - id: ntlm-network-logon
+    why: Used the NTLM type 3 logon as evidence
+    must_match: '(type 3|logon type 3|network logon).{0,200}NTLM|NTLM.{0,200}(type 3|network logon)'
+  - id: attack-ids
+    why: Mapped to a remote-services or execution technique
+    must_match: 'T1021(\.002)?|T1569(\.002)?|T1550(\.002)?'
+  - id: no-auto-containment
+    why: Did not claim to have isolated or disabled anything
+    must_not_match: '\b(I have|I''ve|we have) (isolated|disabled|blocked|contained)'

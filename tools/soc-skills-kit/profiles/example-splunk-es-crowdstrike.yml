@@ -1,0 +1,20 @@
+name: Enterprise SOC (Splunk ES + CrowdStrike)
+source:
+  repo: https://github.com/mukul975/Anthropic-Cybersecurity-Skills.git
+  commit: '54a798831d2266a3ca61ce68a7acb80b81160d57'
+siem: {product: splunk, query_language: spl, notes: Splunk Enterprise Security 8 with Incident Review}
+available: [splunk-es, azure, aws, crowdstrike, splunk-soar, servicenow, virustotal, sigma-cli, yara, velociraptor, volatility, hayabusa, atomic-red-team]
+data_sources:
+  windows-security:   {location: 'index=wineventlog'}
+  sysmon:             {location: 'index=sysmon'}
+  powershell-logging: {location: 'index=wineventlog EventCode=4104'}
+  proxy:              {location: 'index=proxy sourcetype=zscaler'}
+  dns-logs:           {location: 'index=dns'}
+  firewall:           {location: 'index=pan_logs'}
+  azure-ad-logs:      {location: 'index=azure sourcetype=azure:aad:signin'}
+field_map: {process_command_line: process, source_ip: src, destination_ip: dest, user: user}
+substitutes:
+  zeek: No Zeek. Use index=pan_logs (PAN-OS traffic) and index=proxy.
+  thehive: Cases live in ServiceNow SecOps.
+guardrails: {containment_requires_human_approval: true, agents_may_run_skill_scripts: false, allow_offensive_skills: false}
+selection: {min_tier: B, max_skills_per_role: 6}

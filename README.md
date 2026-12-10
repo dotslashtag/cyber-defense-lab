@@ -15,6 +15,7 @@ of running a full detect → investigate → respond loop against emulated attac
 | `casebook/` | Incident reports for purple-team operations OP-001 to OP-003 | ✅ Week 3 |
 | `tools/evtx-hunter/` | Sysmon/EVTX triage: process trees, Sigma matching, timelines | ✅ Week 4 |
 | `tools/detection-heartbeat/` | Scheduled probes that check the detections still fire. Phase 1 verified on a live host: 4/4 PASS, canary correctly dead | ✅ Phase 1 |
+| `tools/soc-skills-kit/` | Grades, selects, adapts, pins and evaluates AI-agent security skills for any SOC environment | ✅ |
 | `n8n-workflows/` | Sanitized SOAR workflows (approval-gated response, enrichment, failure alerting) plus the export sanitizer | ✅ |
 
 ## The lab behind it

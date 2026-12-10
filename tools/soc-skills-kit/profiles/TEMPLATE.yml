@@ -1,0 +1,57 @@
+# SOC environment profile for soc-skills-kit.
+# This file is the only thing you change per SOC. Everything else is generic.
+# Do not put hostnames you consider sensitive, credentials, tokens or URLs with secrets here:
+# this text is copied into a skill that AI agents read.
+
+name: Example SOC
+
+# Pin the skills library to one reviewed commit. Never track a moving branch.
+source:
+  repo: https://github.com/mukul975/Anthropic-Cybersecurity-Skills.git
+  commit: '54a798831d2266a3ca61ce68a7acb80b81160d57'   # keep the quotes: YAML reads all-digit ids as numbers
+
+siem:
+  product: splunk            # an id from soc_skills_kit/data/catalog.yml (splunk, elastic, sentinel, qradar, chronicle, wazuh, ...)
+  query_language: spl        # spl | kql | esql | eql | aql | yaral | sql
+  notes: Splunk Enterprise 9 without Enterprise Security; correlation searches are saved searches.
+
+# Products and tools you really have (catalog ids). Anything a skill requires that is
+# not listed here is flagged, and the skill drops to tier B.
+available: [sysmon, aws, sigma-cli, hayabusa, chainsaw, velociraptor, volatility, yara, misp, thehive]
+
+# Telemetry you collect, and where an agent should look for it.
+data_sources:
+  windows-security:   {location: 'index=wineventlog sourcetype="WinEventLog:Security"'}
+  sysmon:             {location: 'index=sysmon', notes: sysmon-modular config; Event IDs 1, 3, 7, 10, 11, 13, 22}
+  powershell-logging: {location: 'index=wineventlog EventCode=4104'}
+  firewall:           {location: 'index=firewall', notes: allow and deny, all zones}
+  dns-logs:           {location: 'index=dns'}
+
+# Generic field name -> your field name.
+field_map:
+  process_command_line: CommandLine
+  parent_process: ParentImage
+  source_ip: src_ip
+  destination_ip: dest_ip
+  user: user
+
+# What to use when a skill names something you do not have.
+substitutes:
+  splunk-es: There is no `notable` index. Alerts are in index=alerts; use saved searches, not Incident Review.
+  crowdstrike: No EDR console. Use Sysmon in index=sysmon and Velociraptor for live collection.
+  zeek: No Zeek. Use firewall logs in index=firewall for connection metadata.
+
+guardrails:
+  containment_requires_human_approval: true
+  agents_may_run_skill_scripts: false     # true allows `build --with-scripts`
+  allow_offensive_skills: false
+  telemetry_is_untrusted: true
+  extra:
+    - Escalate anything touching domain controllers to the on-call Tier 2 analyst.
+
+selection:
+  # roles: [tier1-triage, tier2-investigator]   # default: all roles in data/roles.yml
+  min_tier: B                 # A = runnable as written, B = needs adapting, C = no runnable steps
+  max_skills_per_role: 6      # small packs keep agent context focused
+  include: {}                 # role: [skill, ...] always installed (still refused if offensive)
+  exclude: []                 # skills never installed

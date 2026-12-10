@@ -1,0 +1,20 @@
+name: Microsoft SOC (Sentinel + Defender XDR)
+source:
+  repo: https://github.com/mukul975/Anthropic-Cybersecurity-Skills.git
+  commit: '54a798831d2266a3ca61ce68a7acb80b81160d57'
+siem: {product: sentinel, query_language: kql, notes: Sentinel workspace with Defender XDR connector; use Advanced Hunting tables}
+available: [mde, azure, virustotal, sigma-cli, yara, kape, velociraptor]
+data_sources:
+  windows-security:   {location: SecurityEvent}
+  powershell-logging: {location: 'DeviceEvents | where ActionType == "PowerShellCommand"'}
+  azure-ad-logs:      {location: SigninLogs, notes: also AuditLogs and AADNonInteractiveUserSignInLogs}
+  email-gateway:      {location: EmailEvents}
+  firewall:           {location: CommonSecurityLog}
+  dns-logs:           {location: DnsEvents}
+field_map: {process_command_line: ProcessCommandLine, parent_process: InitiatingProcessFileName, source_ip: RemoteIP, user: AccountName}
+substitutes:
+  sysmon: No Sysmon. Use DeviceProcessEvents, DeviceNetworkEvents, DeviceFileEvents and DeviceRegistryEvents.
+  splunk: No Splunk. Translate SPL to KQL.
+  zeek: No Zeek. Use DeviceNetworkEvents and CommonSecurityLog.
+guardrails: {containment_requires_human_approval: true, agents_may_run_skill_scripts: false, allow_offensive_skills: false}
+selection: {min_tier: B, max_skills_per_role: 6}

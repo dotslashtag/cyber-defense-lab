@@ -1,0 +1,102 @@
+# Products, tools and telemetry the auditor recognises in skill text.
+# id: what a profile lists under `available:`.  patterns: case-insensitive regexes.
+# Extend freely: an id the catalog does not know is simply never flagged.
+query_languages:
+  spl:   {fences: [spl, splunk],        hints: ['^\s*index\s*=', '\|\s*(stats|tstats|table|eval|timechart)\b']}
+  kql:   {fences: [kql, kusto],         hints: ['\|\s*(project|summarize|extend|where)\b.*', '^\s*(DeviceProcessEvents|SecurityEvent|SigninLogs|DeviceNetworkEvents)\b']}
+  esql:  {fences: [esql],               hints: ['^\s*FROM\s+\S+\s*\|']}
+  eql:   {fences: [eql],                hints: ['^\s*(process|network|file|registry)\s+where\b']}
+  aql:   {fences: [aql],                hints: ['\bFROM\s+events\b']}
+  yaral: {fences: [yara-l, yaral],      hints: ['^\s*rule\s+\w+\s*\{\s*$']}
+  sql:   {fences: [sql],                hints: []}
+
+products:
+  # SIEM / analytics
+  splunk:        {category: siem, patterns: ['\bsplunk\b']}
+  splunk-es:     {category: siem-feature, patterns: ['splunk enterprise security', '\bsplunk es\b', '`notable`', 'ess_analyst', 'incident review dashboard']}
+  elastic:       {category: siem, patterns: ['\belastic( security| siem|search)?\b', '\bkibana\b']}
+  sentinel:      {category: siem, patterns: ['microsoft sentinel', 'azure sentinel']}
+  qradar:        {category: siem, patterns: ['\bqradar\b']}
+  chronicle:     {category: siem, patterns: ['\bchronicle\b', 'google secops']}
+  wazuh:         {category: siem, patterns: ['\bwazuh\b']}
+  sumo-logic:    {category: siem, patterns: ['sumo ?logic']}
+  # Cloud platforms
+  aws:           {category: cloud, patterns: ['\baws\b', 'amazon web services', 'cloudtrail', 'guardduty', '\bs3\b', '\biam role']}
+  azure:         {category: cloud, patterns: ['\bazure\b', '\bentra\b', 'microsoft 365', '\bm365\b']}
+  gcp:           {category: cloud, patterns: ['\bgcp\b', 'google cloud']}
+  kubernetes:    {category: cloud, patterns: ['kubernetes', '\bk8s\b', 'kubectl']}
+  ot-ics:        {category: ot, patterns: ['\bot\b', '\bics\b', '\bscada\b', '\bmodbus\b', '\bdnp3\b', '\bplc\b']}
+  # EDR
+  crowdstrike:   {category: edr, patterns: ['crowdstrike', '\bfalcon\b']}
+  mde:           {category: edr, patterns: ['defender for endpoint', '\bmde\b', 'microsoft defender atp']}
+  sentinelone:   {category: edr, patterns: ['sentinelone', 'sentinel one']}
+  carbon-black:  {category: edr, patterns: ['carbon black']}
+  cortex-xdr:    {category: edr, patterns: ['cortex xdr']}
+  # Case management / SOAR / CTI
+  thehive:       {category: case, patterns: ['\bthehive\b']}
+  servicenow:    {category: case, patterns: ['servicenow']}
+  jira:          {category: case, patterns: ['\bjira\b']}
+  xsoar:         {category: soar, patterns: ['\bxsoar\b', 'cortex soar']}
+  splunk-soar:   {category: soar, patterns: ['splunk soar', '\bphantom\b']}
+  n8n:           {category: soar, patterns: ['\bn8n\b']}
+  shuffle:       {category: soar, patterns: ['shuffle soar', '\bshuffler?\.io\b']}
+  tines:         {category: soar, patterns: ['\btines\b']}
+  misp:          {category: cti, patterns: ['\bmisp\b']}
+  opencti:       {category: cti, patterns: ['\bopencti\b']}
+  virustotal:    {category: cti, patterns: ['virustotal']}
+  # DFIR / hunting tools
+  velociraptor:  {category: tool, patterns: ['velociraptor']}
+  volatility:    {category: tool, patterns: ['volatility']}
+  hayabusa:      {category: tool, patterns: ['hayabusa']}
+  chainsaw:      {category: tool, patterns: ['\bchainsaw\b']}
+  kape:          {category: tool, patterns: ['\bkape\b']}
+  plaso:         {category: tool, patterns: ['\bplaso\b', 'log2timeline']}
+  timesketch:    {category: tool, patterns: ['timesketch']}
+  yara:          {category: tool, patterns: ['\byara\b']}
+  sigma-cli:     {category: tool, patterns: ['sigma-cli', '\bpysigma\b', 'sigma convert']}
+  rita:          {category: tool, patterns: ['\brita\b', 'ac-hunter']}
+  atomic-red-team: {category: tool, patterns: ['atomic red team', 'invoke-atomictest']}
+  caldera:       {category: tool, patterns: ['\bcaldera\b']}
+  # AI-security tooling
+  mcp-scan:      {category: tool, patterns: ['mcp-scan']}
+  garak:         {category: tool, patterns: ['\bgarak\b']}
+  pyrit:         {category: tool, patterns: ['\bpyrit\b']}
+  promptfoo:     {category: tool, patterns: ['promptfoo']}
+  llm-guard:     {category: tool, patterns: ['llm guard', 'llm-guard']}
+
+telemetry:
+  sysmon:           {patterns: ['\bsysmon\b']}
+  windows-security: {patterns: ['windows security (event )?log', 'event ?id 46\d\d', '\b4624\b', '\b4688\b']}
+  powershell-logging: {patterns: ['\b4104\b', 'script ?block logging']}
+  zeek:             {patterns: ['\bzeek\b', '\bbro\b', 'conn\.log']}
+  suricata:         {patterns: ['\bsuricata\b']}
+  netflow:          {patterns: ['netflow', '\bipfix\b']}
+  firewall:         {patterns: ['firewall logs?', 'pan-os', 'fortigate', 'opnsense', 'pfsense']}
+  proxy:            {patterns: ['proxy logs?', '\bsquid\b', 'zscaler']}
+  dns-logs:         {patterns: ['dns (query )?logs?', 'dns\.log']}
+  linux-auditd:     {patterns: ['\bauditd\b']}
+  cloudtrail:       {patterns: ['cloudtrail']}
+  azure-ad-logs:    {patterns: ['entra id (sign-?in|audit) logs?', 'azure ad (sign-?in|audit)', 'signinlogs']}
+  okta-logs:        {patterns: ['okta system log']}
+  email-gateway:    {patterns: ['email gateway', 'message trace']}
+  waf-logs:         {patterns: ['waf logs?', 'modsecurity']}
+
+# Skills that teach attacking rather than defending. Excluded unless a profile
+# sets guardrails.allow_offensive_skills: true.
+offensive:
+  subdomains: [red-teaming, red-team, penetration-testing, offensive-security]
+  name_patterns: ['^(exploiting|abusing|operating|conducting|attacking|bypassing|evading|moving-laterally|executing-phishing|performing-red-team|building-(red-team-)?c2)', '^performing-.*-(attack|exploitation)$', '-c2$']
+  tags: [c2, exploitation, red-team, offensive, phishing-simulation, post-exploitation]
+
+# Attack simulation and scanning. Allowed only for roles with allow_emulation: true
+# (purple-team), and still subject to allow_offensive_skills for the offensive list above.
+emulation:
+  name_patterns: ['^emulating-', '^scanning-', 'threat-emulation', 'atomic', 'red-team', '^simulating-', 'stratus']
+
+# Workflow text that marks a fill-in-the-blanks template rather than a procedure.
+generic_markers: ['Formulate Hypothesis', 'Identify Data Sources', 'Execute Queries', 'Analyze Results', 'Validate Findings', 'Correlate Activity', 'Document and Report']
+generic_triggers: ['When investigating security incidents that require', 'When SOC analysts need structured procedures for this analysis type']
+
+script_risk:
+  high: ['shell\s*=\s*True', '\bos\.system\(', '(?<![\w.])eval\(', '(?<![\w.])exec\(', 'pickle\.loads', 'verify\s*=\s*False', 'SKIP_TLS_VERIFY', 'Invoke-Expression', '\bIEX\b']
+  medium: ['\bsubprocess\b', '\brequests\.', '\burllib', '\bsocket\b', '\bparamiko\b', 'b64decode', 'Invoke-WebRequest', '\bcurl\b', '\bwget\b']

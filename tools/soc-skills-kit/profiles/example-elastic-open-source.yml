@@ -1,0 +1,20 @@
+name: Open-source SOC (Elastic + Zeek + Suricata)
+source:
+  repo: https://github.com/mukul975/Anthropic-Cybersecurity-Skills.git
+  commit: '54a798831d2266a3ca61ce68a7acb80b81160d57'
+siem: {product: elastic, query_language: esql, notes: Elastic Security 8 detection engine; KQL also works in Discover}
+available: [thehive, misp, opencti, shuffle, velociraptor, hayabusa, chainsaw, yara, sigma-cli, rita, volatility]
+data_sources:
+  sysmon:             {location: 'logs-windows.sysmon_operational-*'}
+  windows-security:   {location: 'logs-system.security-*'}
+  powershell-logging: {location: 'logs-windows.powershell_operational-*'}
+  zeek:               {location: 'logs-zeek.*', notes: conn, dns, http, ssl, files}
+  suricata:           {location: 'logs-suricata.eve-*'}
+  linux-auditd:       {location: 'logs-auditd.log-*'}
+  dns-logs:           {location: 'logs-zeek.dns-*'}
+field_map: {process_command_line: process.command_line, parent_process: process.parent.executable, source_ip: source.ip, destination_ip: destination.ip, user: user.name}
+substitutes:
+  splunk: No Splunk. Translate SPL to ES|QL against the indices above.
+  crowdstrike: No commercial EDR. Use Sysmon plus Velociraptor.
+guardrails: {containment_requires_human_approval: true, agents_may_run_skill_scripts: false, allow_offensive_skills: false}
+selection: {min_tier: B, max_skills_per_role: 6}

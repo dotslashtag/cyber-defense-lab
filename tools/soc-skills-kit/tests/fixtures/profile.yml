@@ -1,0 +1,11 @@
+name: Test SOC
+siem: {product: splunk, query_language: spl}
+available: [sysmon]
+data_sources:
+  windows-security: {location: index=wineventlog}
+  powershell-logging: {location: 'index=wineventlog EventCode=4104'}
+field_map: {process_command_line: CommandLine}
+substitutes:
+  zeek: Use firewall logs in index=fw.
+guardrails: {extra: [Page the on-call lead for domain controllers.]}
+selection: {min_tier: B, max_skills_per_role: 3}

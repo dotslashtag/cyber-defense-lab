@@ -1,0 +1,67 @@
+# Generic SOC roles. Each role gets a small, ranked skill pack (least privilege,
+# small context). A skill is eligible for a role only if its name matches a
+# name_pattern, or its subdomain matches and at least two keywords appear.
+# Scoring (see packs.py): name pattern +4, subdomain +2, keywords (name +2,
+# description +1, max 5), tier A +2 / C -3, query language fits +2, each unmet
+# requirement -2, platform you do not run (AWS skill in an Azure SOC) -4.
+tier1-triage:
+  title: Tier 1 alert triage
+  subdomains: [soc-operations, security-operations, threat-detection, phishing-defense]
+  name_patterns: ['^triaging-(security-alert|alert|phishing|suspicious)', '^performing-alert-triage', '^analyzing-(windows-event|security-log|email-header|powershell|suspicious|alert)', '^detecting-suspicious-', '^investigating-phishing', 'escalation', 'alert-triage']
+  keywords: [triage, alert, false positive, escalat, notable, disposition, phishing]
+tier2-investigator:
+  title: Tier 2 investigation
+  subdomains: [soc-operations, threat-detection, incident-response, identity-access-management, endpoint-security]
+  name_patterns: ['^detecting-', '^investigating-', '^analyzing-(windows|security|powershell)']
+  keywords: [lateral movement, pass-the-hash, credential, persistence, logon, kerberos, scope]
+dfir-analyst:
+  title: Digital forensics and incident response
+  subdomains: [digital-forensics, incident-response, malware-analysis]
+  name_patterns: ['forensic', 'timeline', '^collecting-', '^extracting-', '^hunting-evtx', 'memory']
+  keywords: [timeline, evtx, memory, artifact, evidence, triage collection, volatility, hayabusa]
+threat-hunter:
+  title: Threat hunting
+  subdomains: [threat-hunting]
+  name_patterns: ['^hunting-for-', '^building-threat-hunt']
+  keywords: [hunt, hypothesis, beacon, anomal, baseline, living off the land]
+detection-engineer:
+  title: Detection engineering
+  subdomains: [soc-operations, security-operations, threat-detection, threat-hunting]
+  name_patterns: ['^building-detection', '^implementing-siem', 'false-positive', 'coverage', 'sigma', 'yara-rule']
+  keywords: [detection rule, sigma, spl, kql, tuning, false positive, coverage, use case]
+cti-analyst:
+  title: Cyber threat intelligence
+  subdomains: [threat-intelligence]
+  name_patterns: ['misp', 'opencti', 'stix', 'enrichment', 'ioc', 'threat-feed']
+  keywords: [ioc, enrichment, stix, taxii, misp, attribution, feed]
+network-defender:
+  title: Network defense
+  subdomains: [network-security]
+  name_patterns: ['suricata', 'zeek', 'beacon', 'dns-(tunnel|exfil)', 'scanning', 'network']
+  keywords: [network, ids, beacon, dns, exfiltration, netflow, suricata, zeek]
+cloud-defender:
+  title: Cloud security operations
+  subdomains: [cloud-security, identity-access-management]
+  name_patterns: ['^detecting-.*(aws|azure|gcp|s3|cloud|entra|okta)', 'cloudtrail', 'guardduty']
+  keywords: [cloudtrail, entra, azure, aws, gcp, iam, okta]
+soar-engineer:
+  title: SOAR and response engineering
+  subdomains: [soc-operations, incident-response]
+  name_patterns: ['soar', 'playbook', 'alert-fatigue', 'automation', 'enrichment-pipeline']
+  keywords: [playbook, automation, orchestration, enrichment, approval, workflow]
+ai-security:
+  title: AI and agent security
+  subdomains: [ai-security]
+  name_patterns: ['prompt-injection', 'mcp', 'agentic', 'llm', 'guardrail']
+  keywords: [prompt injection, mcp, agent, llm, guardrail, tool poisoning]
+purple-team:
+  title: Purple team validation (defensive side)
+  allow_emulation: true
+  subdomains: [purple-team, deception-technology, ransomware-defense]
+  name_patterns: ['purple-team', 'atomic', 'canary', 'honeytoken', 'decoy']
+  keywords: [purple team, atomic, emulation, canary, validate detection, coverage]
+soc-lead:
+  title: Incident coordination
+  subdomains: [incident-response, soc-operations]
+  name_patterns: ['playbook', 'tabletop', '^triaging-security-incident', 'ir-']
+  keywords: [incident response, playbook, tabletop, escalation, containment, coordination]

