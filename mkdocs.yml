@@ -101,6 +101,7 @@ nav:
       - tools/index.md
       - EVTX Hunter: tools/evtx-hunter.md
       - Detection Heartbeat: tools/detection-heartbeat.md
+      - SOC Skills Kit: tools/soc-skills-kit.md
   - Casebook:
       - casebook/index.md
       - "CASE-OP001: Commodity intrusion": casebook/op-001-commodity-intrusion.md
