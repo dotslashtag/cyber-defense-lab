@@ -24,3 +24,12 @@ Finishing and defending what is here comes before adding anything new.
 | Beaconing and IOC-independent egress detection | The remaining amber rows in the coverage map |
 | 7-day false-positive baselines for W1 and W5 | Prove the new web detections stay quiet on normal traffic |
 | W4 scan volume per source; W6 "did the attack work?" | Scanning was caught only by known-filename signatures; a successful attack should stand out from a blocked one |
+
+## After that: continuous validation (planned)
+
+| Planned | Why |
+|---|---|
+| OpenAEV with a custom read-only Wazuh collector | Re-run and score techniques automatically after every change, beyond the four Heartbeat probes |
+| OpenCTI beside MISP | Choose tests by adversary and ATT&CK technique, and record coverage against real threats |
+
+Design and rollout: [Full design](lab/ultimate-lab.md) · [Why OpenAEV and OpenCTI](lab/why-openaev-opencti.md)

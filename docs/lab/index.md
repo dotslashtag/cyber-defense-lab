@@ -34,7 +34,10 @@ enterprise and the security team that defends it.
 | Identity | Windows Server 2022 Active Directory (`soc.lab`) |
 | Endpoints | Windows 10, Windows 11, Ubuntu 24.04, WEB01 (Ubuntu + Docker web app) |
 
-See [Architecture](architecture.md) for zones and data flow.
+See [Architecture](architecture.md) for zones and data flow, and the
+[full design](ultimate-lab.md) for every host, the validation layers and what
+is planned next: OpenAEV for repeatable attack simulation and OpenCTI for
+threat-informed testing ([why](why-openaev-opencti.md)).
 
 ## Production at home, and this lab
 

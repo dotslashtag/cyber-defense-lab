@@ -24,6 +24,11 @@ of running a full detect → investigate → respond loop against emulated attac
 - **Adversary emulation:** MITRE Caldera 5.3 + Kali, assumed-breach and web-facing purple-team operations
 - **Environment:** Active Directory (`soc.lab`), Windows 10/11, Ubuntu, a WAF-protected web app (WEB01), three internal zones (management, monitored endpoints, attacker) plus the WAN uplink, under default-deny
 
+**Next (planned):** OpenAEV for repeatable attack simulation scored in Wazuh, and OpenCTI
+beside MISP for threat-informed testing. Full design of the Ultimate Cybersecurity Lab,
+including every host and the planned additions: [docs/lab/ultimate-lab.md](docs/lab/ultimate-lab.md)
+([why](docs/lab/why-openaev-opencti.md)).
+
 Each operation is scored honestly (Prevented / Alerted / Logged-only / Missed) and
 mapped to MITRE ATT&CK. Missed detections are rebuilt as new detections, which are
 then checked both ways: they fire on the attack and stay quiet on normal activity.

@@ -88,9 +88,11 @@ nav:
   - Home: index.md
   - The Lab:
       - lab/index.md
+      - "Full design: the Ultimate Cybersecurity Lab": lab/ultimate-lab.md
       - Architecture: lab/architecture.md
       - Approval-Gated SOAR: lab/soar.md
       - "Postmortem: two ways out": lab/segmentation-postmortem.md
+      - "Next: why OpenAEV and OpenCTI": lab/why-openaev-opencti.md
       - Home production network: https://dotslashtag.online/
   - Operations:
       - operations/index.md
