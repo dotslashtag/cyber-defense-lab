@@ -15,6 +15,11 @@ Claude Code loads them automatically from `.claude/skills/` when this repo is op
   only when delegation is explicitly requested. Audit output is written outside the repo by default
   (`~/security-audit-skill/<repo>/run-<N>`); do not commit raw reports without sanitizing them.
 - **grill-me / grilling**: instruction-only, no code.
+- **Threat-model fallback:** when a repo has no `THREAT-MODEL.md` at a standard path, the audit tools
+  fall back to any tracked file named like a threat model, which picks up the skill's own
+  `.claude/skills/security-audit/THREAT-MODEL.md` (format docs, not a threat model). Keep a real
+  `THREAT-MODEL.md` at the repo root, and run the planner with `--exclude .claude` so the vendored
+  skill itself is not audited.
 - **archify** was evaluated and not vendored: ~25 MB of mostly minified vendored code, and an update
   notice that directs the agent to fetch remote instructions.
 
