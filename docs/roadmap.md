@@ -32,4 +32,4 @@ Finishing and defending what is here comes before adding anything new.
 | OpenAEV with a custom read-only Wazuh collector | Re-run and score techniques automatically after every change, beyond the four Heartbeat probes |
 | OpenCTI beside MISP | Choose tests by adversary and ATT&CK technique, and record coverage against real threats |
 
-Design and rollout: [Full design](lab/ultimate-lab.md) · [Why OpenAEV and OpenCTI](lab/why-openaev-opencti.md)
+Design and rollout: [Full design](lab/full-design.md) · [Why OpenAEV and OpenCTI](lab/why-openaev-opencti.md)

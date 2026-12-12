@@ -5,9 +5,9 @@
      Menu: The Lab > Architecture -->
 
 !!! info "Full design"
-    This page shows the lab as built. The [full design](ultimate-lab.md) adds every host,
-    the validation layers, and the planned OpenAEV and OpenCTI hosts
-    ([why they are being added](why-openaev-opencti.md)).
+    This page shows the lab as built. The [full design](full-design.md) adds the host list,
+    the validation layers and the planned OpenAEV and OpenCTI hosts
+    ([why I'm adding them](why-openaev-opencti.md)).
 
 ## Network topology
 

@@ -35,9 +35,8 @@ enterprise and the security team that defends it.
 | Endpoints | Windows 10, Windows 11, Ubuntu 24.04, WEB01 (Ubuntu + Docker web app) |
 
 See [Architecture](architecture.md) for zones and data flow, and the
-[full design](ultimate-lab.md) for every host, the validation layers and what
-is planned next: OpenAEV for repeatable attack simulation and OpenCTI for
-threat-informed testing ([why](why-openaev-opencti.md)).
+[full design](full-design.md) for the host list, the validation layers and the
+planned OpenAEV and OpenCTI hosts ([why](why-openaev-opencti.md)).
 
 ## Production at home, and this lab
 
