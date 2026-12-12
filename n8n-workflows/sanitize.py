@@ -26,28 +26,58 @@ DROP_WORKFLOW_KEYS = {
 DROP_NODE_KEYS = {"id", "webhookId"}
 KEEP_SETTINGS = {"executionOrder", "saveManualExecutions", "callerPolicy", "timezone"}
 
+# A name that holds a secret: MISP_API_KEY, signingSecret, client_secret, "api_key", ...
+SECRET_NAME = (r"(?<![A-Za-z0-9_-])[A-Za-z0-9_-]*?"
+               r"(?:password|passwd|secret|api[_-]?key|access[_-]?key|private[_-]?key|token)"
+               r"[A-Za-z0-9_-]*")
+
+# A pattern with a named group "secret" redacts only that group (the name stays readable);
+# any other pattern redacts the whole match.
 SECRET_PATTERNS = [
-    ("slack token", re.compile(r"xox[abposr]-[A-Za-z0-9-]{10,}")),
+    ("slack token", re.compile(r"(?:xox[abposre]-|xoxe\.xox[a-z]-|xapp-)[A-Za-z0-9-]{10,}")),
     ("slack webhook", re.compile(r"https://hooks\.slack\.com/services/\S+")),
     ("bearer token", re.compile(r"(?i)bearer\s+[A-Za-z0-9._~+/=-]{16,}")),
     ("jwt", re.compile(r"eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{5,}")),
     ("aws key", re.compile(r"AKIA[0-9A-Z]{16}")),
-    ("private key", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
+    # The whole PEM block, BEGIN through END. With no END line (a key cut off or split across
+    # fields), everything after BEGIN goes.
+    ("private key", re.compile(
+        r"-----BEGIN [A-Z ]*PRIVATE KEY-----(?:.*?-----END [A-Z ]*PRIVATE KEY-----|.*)", re.S)),
     ("long hex", re.compile(r"\b[A-Fa-f0-9]{32,}\b")),
     ("assigned secret", re.compile(
-        r"(?i)\b(password|passwd|secret|api[_-]?key|token)\b\s*[:=]\s*['\"][^'\"$`{}\s]{6,}['\"]")),
+        r"(?i)" + SECRET_NAME + r"['\"]?\s*[:=]\s*['\"](?P<secret>[^'\"$`{}<>\s]{6,})['\"]")),
 ]
-SLACK_CHANNEL_RE = re.compile(r"\b[CG]0[A-Z0-9]{7,11}\b")
-# Slack user (U/W) and workspace (T) IDs, e.g. an approver allow-list in a Code node.
-SLACK_USER_RE = re.compile(r"\b[UWT]0[A-Z0-9]{7,11}\b")
-SENSITIVE_HEADER = re.compile(r"(?i)(auth|token|key|secret|signature|cookie|password)")
+# Only searched by check(): any PEM marker left over means part of a key survived.
+CHECK_ONLY_PATTERNS = [
+    ("private key marker", re.compile(r"-----(?:BEGIN|END) [A-Z ]*PRIVATE KEY-----")),
+]
+# Slack IDs: a type letter then 8-12 upper-case letters and digits, with at least one digit
+# (so plain words like TRANSPORTS are left alone). Channels C/G/D; users U/W, workspaces T,
+# enterprise grids E, e.g. an approver allow-list in a Code node.
+SLACK_CHANNEL_RE = re.compile(r"\b[CGD](?=[A-Z0-9]*\d)[A-Z0-9]{8,12}\b")
+SLACK_USER_RE = re.compile(r"\b[UWTE](?=[A-Z0-9]*\d)[A-Z0-9]{8,12}\b")
+SENSITIVE_NAME = re.compile(r"(?i)(auth|token|key|secret|signature|cookie|password|passwd)")
+SENSITIVE_HEADER = SENSITIVE_NAME  # old name, kept for callers
+# Parameter lists whose items are {name, value}, and fields that hold a raw JSON string.
+PARAM_GROUPS = ("headerParameters", "queryParameters", "bodyParameters")
+JSON_FIELDS = ("jsonHeaders", "jsonQuery", "jsonBody", "body", "headers")
+
+
+def _redact(pattern, text):
+    if "secret" not in pattern.groupindex:
+        return pattern.sub(REDACTED, text)
+
+    def keep_name(m):
+        start, end = m.span("secret")
+        return m.string[m.start():start] + REDACTED + m.string[end:m.end()]
+    return pattern.sub(keep_name, text)
 
 
 def _scrub_string(text, findings, where):
     for label, pattern in SECRET_PATTERNS:
         if pattern.search(text):
             findings.append(f"{where}: {label}")
-            text = pattern.sub(REDACTED, text)
+            text = _redact(pattern, text)
     text = SLACK_CHANNEL_RE.sub(SLACK_CHANNEL, text)
     return SLACK_USER_RE.sub(SLACK_USER, text)
 
@@ -62,11 +92,76 @@ def _walk(value, findings, where):
     return value
 
 
-def _scrub_headers(params):
-    for group in ("headerParameters", "queryParameters"):
+def _named_items(params):
+    """Yield every {name, value} item of the header, query and body parameter lists."""
+    for group in PARAM_GROUPS:
         for item in (params.get(group) or {}).get("parameters", []) or []:
-            if SENSITIVE_HEADER.search(str(item.get("name", ""))) and item.get("value"):
-                item["value"] = REDACTED
+            if isinstance(item, dict):
+                yield group, item
+
+
+def _json_field(value):
+    """Parse a raw JSON field (jsonBody, headers, ...). n8n expressions (`=...`) are not
+    parsed: the text patterns cover them."""
+    if isinstance(value, (dict, list)):
+        return value
+    if isinstance(value, str) and value.strip() and not value.lstrip().startswith("="):
+        try:
+            return json.loads(value)
+        except json.JSONDecodeError:
+            return None
+    return None
+
+
+def _redact_named(value):
+    """Redact every value whose key looks sensitive, at any depth."""
+    if isinstance(value, dict):
+        return {k: (REDACTED if SENSITIVE_NAME.search(str(k)) and v not in (None, "")
+                    else _redact_named(v)) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_redact_named(v) for v in value]
+    return value
+
+
+def _named_leftovers(value, where):
+    """Paths of sensitive-named keys whose value is not redacted."""
+    if isinstance(value, dict):
+        out = []
+        for k, v in value.items():
+            if SENSITIVE_NAME.search(str(k)) and v not in (None, "", REDACTED):
+                out.append(f"{where}.{k}")
+            else:
+                out.extend(_named_leftovers(v, f"{where}.{k}"))
+        return out
+    if isinstance(value, list):
+        return [p for i, v in enumerate(value) for p in _named_leftovers(v, f"{where}[{i}]")]
+    return []
+
+
+def _scrub_headers(params):
+    for _, item in _named_items(params):
+        if SENSITIVE_NAME.search(str(item.get("name", ""))) and item.get("value"):
+            item["value"] = REDACTED
+    for field in JSON_FIELDS:
+        parsed = _json_field(params.get(field))
+        if parsed is not None:
+            clean = _redact_named(parsed)
+            if clean != parsed:  # leave untouched fields byte-for-byte as exported
+                params[field] = clean if isinstance(params[field], (dict, list)) else json.dumps(clean)
+
+
+def _named_problems(node):
+    params = node.get("parameters") or {}
+    label = f"node {node.get('name')!r}"
+    problems = [f"{label}: {group} {item.get('name')!r} not redacted"
+                for group, item in _named_items(params)
+                if SENSITIVE_NAME.search(str(item.get("name", "")))
+                and item.get("value") not in (None, "", REDACTED)]
+    for field in JSON_FIELDS:
+        parsed = _json_field(params.get(field))
+        if parsed is not None:
+            problems += [f"{label}: {p} not redacted" for p in _named_leftovers(parsed, field)]
+    return problems
 
 
 def _scrub_workflow_ref(params):
@@ -113,8 +208,9 @@ def check(workflow):
         for ctype, cred in (node.get("credentials") or {}).items():
             if set(cred) != {"name"} or not cred["name"].startswith("<"):
                 problems.append(f"node {node.get('name')!r}: credential {ctype!r} not redacted")
+        problems.extend(_named_problems(node))
     text = json.dumps(workflow)
-    for label, pattern in SECRET_PATTERNS:
+    for label, pattern in SECRET_PATTERNS + CHECK_ONLY_PATTERNS:
         if pattern.search(text):
             problems.append(f"secret pattern: {label}")
     placeholders_removed = text.replace(SLACK_CHANNEL, "").replace(SLACK_USER, "")
