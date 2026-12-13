@@ -11,7 +11,7 @@ hide:
 <p class="cdl-kicker">Joseph Henry Cariazo · security engineering · detection engineering · infrastructure security</p>
 
 <!-- HEADLINE: the one big claim (the # makes it the largest heading) -->
-# 10+ years running enterprise infrastructure. Now I attack it and build the detections that catch it.
+# 18+ years running IT infrastructure. Now I attack it and build the detections that catch it.
 
 <!-- SUMMARY: 2–3 sentences under the headline that back up the claim -->
 A home SOC built like a small enterprise: an Active Directory domain behind OPNsense and Suricata, with management, target and attack zones separated under default-deny. It’s monitored by Wazuh, Splunk and Sysmon, with n8n, TheHive and MISP for human-approved response. I attack it with MITRE Caldera and Kali, score each step Prevented, Alerted, Logged-only or Missed, turn every miss into a tested detection, and re-run it blind.
