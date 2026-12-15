@@ -86,8 +86,8 @@ my lab and stayed quiet on normal activity. That test is what catches AI mistake
 example, the first AI draft of the Run-key search (D3) matched none of the 12 real events
 in my logs, and the live test is what showed it.
 
-I review each change before it is merged, and I'm working through every detection until I
-can write and defend it on my own. What's next is on the [Roadmap](roadmap.md).
+I review every change before it's merged, and I can walk you through any detection here: what
+it catches, what it misses and how I tested it. What's next is on the [Roadmap](roadmap.md).
 
 ## Certifications
 
