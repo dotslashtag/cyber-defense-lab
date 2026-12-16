@@ -4,6 +4,11 @@
      On the site: https://dotslashtag.github.io/cyber-defense-lab/lab/architecture/
      Menu: The Lab > Architecture -->
 
+!!! info "Full design"
+    This page shows the lab as built. The [full design](full-design.md) adds the host list,
+    the validation layers and the planned OpenAEV and OpenCTI hosts
+    ([why I'm adding them](why-openaev-opencti.md)).
+
 ## Network topology
 
 <!-- PICTURE: docs/assets/img/network-topology.svg (click to enlarge). Lab IPs are fictional
