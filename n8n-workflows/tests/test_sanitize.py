@@ -91,3 +91,149 @@ def test_published_workflows_are_clean():
     files = sorted((ROOT / "workflows").glob("*.json"))
     for path in files:
         assert sanitize.check(json.loads(path.read_text(encoding="utf-8"))) == [], path.name
+
+
+# --------------------------------------------------------------------------------------------
+# Regression tests for bypasses found by the security audit: each fake secret below survived
+# sanitize() and passed check() before the fix.
+
+PEM_BEGIN = "-----BEGIN " + "PRIVATE KEY-----"
+PEM_END = "-----END " + "PRIVATE KEY-----"
+FAKE_PEM_BODY = "MIIEvQIBADANBgkqhkiG9w0BAQEFAASC" + "BKcwggSjAgEAAoIBAQDfakefakefake"
+FAKE_API_KEY = "Zx9Q" * 10  # 40 chars, not hex; low entropy keeps gitleaks quiet
+FAKE_XAPP = "xa" + "pp-1-A0123456789-1234567890123-abcdef"
+FAKE_XOXE = "xo" + "xe.xoxp-1-abcdefghijklmnop"
+FAKE_USER_NO_ZERO = "U4" + "ABCDE123"
+FAKE_CHANNEL_NO_ZERO = "C1" + "A2B3C4D5"
+
+
+def code_node(js, name="Code"):
+    return {"name": name, "type": "n8n-nodes-base.code", "parameters": {"jsCode": js}}
+
+
+def http_node(params, name="Post"):
+    return {"name": name, "type": "n8n-nodes-base.httpRequest", "parameters": params}
+
+
+def workflow(*nodes):
+    return {"name": "Regression", "nodes": list(nodes), "connections": {}, "settings": {}}
+
+
+def clean_text(wf):
+    clean, findings = sanitize.sanitize(wf)
+    return clean, json.dumps(clean), findings
+
+
+def test_private_key_whole_block_redacted():
+    pem = f"{PEM_BEGIN}\n{FAKE_PEM_BODY}\n{PEM_END}"
+    clean, text, findings = clean_text(workflow(code_node(f"const key = `{pem}`;")))
+    assert FAKE_PEM_BODY not in text and "PRIVATE KEY" not in text
+    assert "const key = `<REDACTED>`;" in clean["nodes"][0]["parameters"]["jsCode"]
+    assert any(f.endswith("private key") for f in findings)
+    assert sanitize.check(clean) == []
+
+
+def test_private_key_without_end_line_redacted_to_end_of_value():
+    _, text, _ = clean_text(workflow(code_node(f"const key = '{PEM_BEGIN}\\n{FAKE_PEM_BODY}")))
+    assert FAKE_PEM_BODY not in text and "PRIVATE KEY" not in text
+
+
+def test_leftover_pem_marker_fails_check():
+    # A key split across two fields leaves an END line that sanitize cannot pair with a BEGIN:
+    # check() must fail closed instead of passing.
+    clean, _, _ = clean_text(workflow(code_node(f"const tail = '{FAKE_PEM_BODY}\\n{PEM_END}';")))
+    assert "secret pattern: private key marker" in sanitize.check(clean)
+
+
+def test_prefixed_secret_names_redacted_name_kept():
+    js = (f"const MISP_API_KEY = '{FAKE_API_KEY}';\n"
+          f"const cfg = {{ signingSecret: \"{FAKE_API_KEY}\", client_secret: '{FAKE_API_KEY}' }};")
+    clean, text, _ = clean_text(workflow(code_node(js)))
+    code = clean["nodes"][0]["parameters"]["jsCode"]
+    assert FAKE_API_KEY not in text
+    assert "const MISP_API_KEY = '<REDACTED>';" in code
+    assert 'signingSecret: "<REDACTED>"' in code and "client_secret: '<REDACTED>'" in code
+    assert sanitize.check(clean) == []
+
+
+def test_quoted_json_key_secret_redacted_in_expression_body():
+    body = "={{ JSON.stringify({ \"api_key\": \"" + FAKE_API_KEY + "\", value: $json.ioc }) }}"
+    clean, text, _ = clean_text(workflow(http_node({"body": body})))
+    assert FAKE_API_KEY not in text
+    assert '"api_key": "<REDACTED>"' in clean["nodes"][0]["parameters"]["body"]
+    assert sanitize.check(clean) == []
+
+
+def test_body_parameters_redacted_by_name():
+    params = {"bodyParameters": {"parameters": [
+        {"name": "api_key", "value": FAKE_API_KEY},
+        {"name": "client_secret", "value": FAKE_API_KEY},
+        {"name": "agents_list", "value": "={{ $json.agent_id }}"}]}}
+    clean, text, _ = clean_text(workflow(http_node(params)))
+    values = {p["name"]: p["value"]
+              for p in clean["nodes"][0]["parameters"]["bodyParameters"]["parameters"]}
+    assert FAKE_API_KEY not in text
+    assert values == {"api_key": "<REDACTED>", "client_secret": "<REDACTED>",
+                      "agents_list": "={{ $json.agent_id }}"}
+    assert sanitize.check(clean) == []
+
+
+def test_raw_json_headers_and_body_redacted_by_key():
+    params = {"jsonHeaders": json.dumps({"Authorization": "Token " + FAKE_API_KEY,
+                                         "Accept": "application/json"}),
+              "jsonBody": json.dumps({"auth": {"password": FAKE_API_KEY}, "limit": 20})}
+    clean, text, _ = clean_text(workflow(http_node(params)))
+    p = clean["nodes"][0]["parameters"]
+    assert FAKE_API_KEY not in text
+    assert json.loads(p["jsonHeaders"]) == {"Authorization": "<REDACTED>", "Accept": "application/json"}
+    assert json.loads(p["jsonBody"]) == {"auth": "<REDACTED>", "limit": 20}
+    assert sanitize.check(clean) == []
+
+
+def test_check_flags_unredacted_named_parameters():
+    # A hand-edited file that skipped sanitize must fail --check even when the value
+    # matches no generic secret pattern.
+    wf = workflow(http_node({
+        "bodyParameters": {"parameters": [{"name": "api_key", "value": "short1"}]},
+        "jsonHeaders": json.dumps({"X-Api-Key": "short2"})}))
+    problems = sanitize.check(wf)
+    assert "node 'Post': bodyParameters 'api_key' not redacted" in problems
+    assert "node 'Post': jsonHeaders.X-Api-Key not redacted" in problems
+
+
+def test_env_references_and_expressions_are_kept():
+    js = "const MISP_API_KEY = $env.MISP_API_KEY;\nconst token = '={{ $json.token }}';"
+    clean, _, findings = clean_text(workflow(code_node(js)))
+    assert clean["nodes"][0]["parameters"]["jsCode"] == js and findings == []
+
+
+def test_newer_slack_token_formats_redacted():
+    clean, text, _ = clean_text(workflow(code_node(f"const a = '{FAKE_XAPP}';\nconst r = '{FAKE_XOXE}';")))
+    assert FAKE_XAPP not in text and FAKE_XOXE not in text
+    assert sanitize.check(clean) == []
+
+
+def test_slack_ids_without_zero_replaced_plain_words_kept():
+    js = (f"const AUTHORIZED_USERS = ['{FAKE_USER_NO_ZERO}'];\nconst ch = '{FAKE_CHANNEL_NO_ZERO}';\n"
+          "const scenario = 'TRANSPORTS' + 'WINDOWS_HIGH' + 'DCSYNC';")
+    clean, text, _ = clean_text(workflow(code_node(js)))
+    code = clean["nodes"][0]["parameters"]["jsCode"]
+    assert FAKE_USER_NO_ZERO not in text and FAKE_CHANNEL_NO_ZERO not in text
+    assert "['U0SLACKUSER']" in code and "'C0SLACKCHANNEL'" in code
+    assert "'TRANSPORTS' + 'WINDOWS_HIGH' + 'DCSYNC'" in code
+    assert sanitize.check(clean) == []
+    assert "Slack user or workspace id present" in sanitize.check(workflow(code_node(js)))
+
+
+def test_cli_end_to_end_publishes_no_fake_secret(tmp_path):
+    pem = f"{PEM_BEGIN}\n{FAKE_PEM_BODY}\n{PEM_END}"
+    raw = workflow(
+        code_node(f"const MISP_API_KEY = '{FAKE_API_KEY}';\nconst key = `{pem}`;"),
+        http_node({"bodyParameters": {"parameters": [{"name": "api_key", "value": FAKE_API_KEY}]}}))
+    src, out = tmp_path / "raw.json", tmp_path / "clean.json"
+    src.write_text(json.dumps(raw), encoding="utf-8")
+    assert sanitize.main([str(src), "-o", str(out)]) == 0
+    published = out.read_text(encoding="utf-8")
+    for secret in (FAKE_API_KEY, FAKE_PEM_BODY, PEM_END):
+        assert secret not in published
+    assert sanitize.main(["--check", str(out)]) == 0
